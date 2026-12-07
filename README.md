@@ -44,10 +44,20 @@ Add an entry to `branches` in `src/data/locations.ts` with `published: false`, f
 
 ## Enquiry form
 
-`POST /api/enquiry` validates the input, checks a honeypot field, applies a simple rate limit, and delivers through **one** of these:
+`POST /api/enquiry` validates the input, checks a honeypot field, applies a simple rate limit, and emails the enquiry (with "Call customer" and "WhatsApp customer" buttons). Open `GET /api/enquiry` in a browser to see which provider is active.
 
-1. **Web3Forms** (free, emails `quantumsystemsch@gmail.com`): create an access key at web3forms.com using the business email, then set `WEB3FORMS_ACCESS_KEY`.
-2. **Any webhook**: set `ENQUIRY_WEBHOOK_URL` (Google Apps Script → Sheet, Zapier, Make, n8n).
+Providers (first one configured wins):
+1. **Resend** (recommended, sends from the domain): see "Enquiry email setup" below.
+2. **Web3Forms**: set `WEB3FORMS_ACCESS_KEY`.
+3. **Any webhook**: set `ENQUIRY_WEBHOOK_URL` (Google Apps Script → Sheet, Zapier, Make, n8n).
+
+### Enquiry email setup (Resend)
+1. Sign up at resend.com → **API Keys** → create a key (Sending access).
+2. In Vercel → Settings → Environment Variables, add `RESEND_API_KEY` = the key, `ENQUIRY_TO` = `contact@quantumsystems.store,quantumsystemsch@gmail.com`, `ENQUIRY_FROM` = `Quantum Systems <onboarding@resend.dev>` (for now). Redeploy.
+   *Until the domain is verified, Resend only delivers to the email address you signed up with, so sign up with one of the two addresses above.*
+3. Resend → **Domains** → add `quantumsystems.store` and add the DNS records it shows (SPF/DKIM TXT and MX on a `send` subdomain) at the domain registrar. They don't affect the `contact@` mailbox.
+4. Once verified, change `ENQUIRY_FROM` to `Quantum Systems Website <website@quantumsystems.store>` and redeploy.
+5. Check: open `/api/enquiry` (should say `"provider":"resend"`), then submit the contact form and confirm the email arrives (check spam the first time).
 
 With neither set, the API returns 503 and the form shows an honest error with a pre-filled WhatsApp link. It never pretends to have sent.
 

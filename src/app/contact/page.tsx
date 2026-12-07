@@ -44,7 +44,7 @@ export default async function ContactPage({ searchParams }: Props) {
             </ContactLink>
             <a href={`mailto:${business.email}`} className="card flex items-center gap-4 p-5 hover:border-brand">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><Mail className="h-5 w-5" aria-hidden /></span>
-              <span className="min-w-0"><span className="block text-sm text-muted">Email</span><span className="block break-all font-bold">{business.email}</span></span>
+              <span className="min-w-0"><span className="block text-sm text-muted">Email</span><span className="block break-all font-bold">{business.email}</span><span className="block break-all text-sm text-muted">also {business.emailAlt}</span></span>
             </a>
             <div className="card flex items-center gap-4 p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-leaf-50 text-leaf-700"><Clock className="h-5 w-5" aria-hidden /></span>

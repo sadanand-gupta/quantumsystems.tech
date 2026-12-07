@@ -21,23 +21,23 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
 
   function waFallback() {
     const v = values;
-    const text = [
-      "Hello Quantum Systems, I would like to make an enquiry.",
-      v.name && `Name: ${v.name}`,
-      v.phone && `Mobile: ${v.phone}`,
-      v.service && `Service: ${v.service}`,
-      v.device && `Device: ${v.device}`,
-      v.branch && `Branch: ${v.branch}`,
-      v.problem && `Problem: ${v.problem}`,
-    ].filter(Boolean).join("\n");
-    return whatsappLink(text);
+    const fields: [string, string | undefined][] = [
+      ["Name", v.name],
+      ["Mobile", v.phone],
+      ["Service", v.service],
+      ["Device", v.device],
+      ["Preferred branch", v.branch],
+      ["Problem", v.problem],
+    ];
+    const lines = fields.filter(([, val]) => val && val.trim()).map(([k, val]) => `*${k}:* ${val!.trim()}`);
+    if (lines.length === 0) return whatsappLink();
+    return whatsappLink(["Hello Quantum Systems, I would like to make an enquiry.", "", ...lines].join("\n"));
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    setValues(data);
     setState({ status: "sending" });
     try {
       const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -46,6 +46,7 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
         track("generate_lead", { service: data.service, branch: data.branch });
         setState({ status: "sent" });
         form.reset();
+        setValues({});
       } else {
         setState({ status: "error", message: json.error || "We couldn't send your enquiry right now." });
       }
@@ -64,7 +65,14 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="grid gap-5">
+    <form
+      onSubmit={onSubmit}
+      onChange={(e) => {
+        const f = e.currentTarget;
+        setValues(Object.fromEntries(new FormData(f).entries()) as Record<string, string>);
+      }}
+      className="grid gap-5"
+    >
       {/* Honeypot: real users never see or fill this */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>Company website<input type="text" name="company_website" tabIndex={-1} autoComplete="off" /></label>
@@ -117,8 +125,8 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
           {state.status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
           {state.status === "sending" ? "Sending…" : "Submit enquiry"}
         </button>
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" onClick={() => track("click_whatsapp", { location: "contact form" })} className={cx(btn.base, btn.outline)}>
-          <WhatsAppIcon className="h-4.5 w-4.5 text-whatsapp-700" /> Or WhatsApp us
+        <a href={waFallback()} target="_blank" rel="noopener noreferrer" onClick={() => track("click_whatsapp", { location: "contact form" })} className={cx(btn.base, btn.outline)}>
+          <WhatsAppIcon className="h-4.5 w-4.5 text-whatsapp-700" /> {["name", "phone", "service", "device", "branch", "problem"].some((k) => values[k]?.trim()) ? "Send these details on WhatsApp" : "Or WhatsApp us"}
         </a>
       </div>
       <p className="text-xs text-muted">We use these details only to respond to your enquiry. See our <a href="/privacy-policy" className="underline">privacy policy</a>.</p>

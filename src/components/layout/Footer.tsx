@@ -1,106 +1,158 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { business } from "@/data/business";
 import { publishedBranches, fullAddress } from "@/data/locations";
 import { services } from "@/data/services";
 import { serviceAreas } from "@/data/areas";
 import { brands } from "@/data/brands";
 import { ContactLink } from "@/components/ui/ContactLink";
-import { telLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { telLink, whatsappLink } from "@/lib/whatsapp";
+
+const FOOTER_SERVICES = [
+  "laptop-repair",
+  "chip-level-motherboard-repair",
+  "laptop-screen-replacement",
+  "laptop-battery-charging-repair",
+  "laptop-keyboard-replacement",
+  "data-recovery",
+  "desktop-repair",
+  "mac-repair",
+];
+
+const company = [
+  { href: "/about", label: "About Us" },
+  { href: "/services", label: "All Services" },
+  { href: "/refurbished-laptops", label: "Refurbished Laptops" },
+  { href: "/rentals", label: "Rentals" },
+  { href: "/locations", label: "Our Locations" },
+  { href: "/contact", label: "Contact" },
+];
+
+const heading = "text-xs font-bold uppercase tracking-[0.14em] text-white";
+const link = "text-[0.92rem] text-white/65 transition-colors hover:text-white";
+const chip = "inline-block rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[0.82rem] font-medium text-white/75 transition-colors hover:border-brand/50 hover:text-white";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const svc = FOOTER_SERVICES.map((s) => services.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+
   return (
-    <footer className="bg-ink text-white/75">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
-        <div>
-          <div className="inline-block rounded-xl bg-white px-3 py-2">
-            <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} className="h-10 w-auto" />
+    <footer className="relative overflow-hidden bg-ink text-white/70">
+      <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] h-96 w-96 rounded-full bg-brand/15 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute bottom-0 left-[-10%] h-80 w-80 rounded-full bg-leaf/10 blur-3xl" />
+
+      <div className="container-x relative pt-14 sm:pt-16">
+        {/* Top: brand + quick contact */}
+        <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <Link href="/" aria-label={`${business.name} home`} className="inline-block rounded-xl bg-white px-3 py-2">
+              <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} className="h-9 w-auto sm:h-10" />
+            </Link>
+            <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed">
+              Laptop &amp; computer service centre in Chennai: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60">
+              <Clock className="h-4 w-4 text-leaf" aria-hidden /> {business.hours.summary}
+            </p>
           </div>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed">
-            Laptop and computer repair, chip-level motherboard service, new and refurbished laptops, software and IT rentals in Chennai, at our Ashok Nagar and Pattabiram shops.
-          </p>
-          <ul className="mt-6 space-y-3 text-sm">
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-              <span>
-                <ContactLink kind="call" href={telLink()} label="Call (footer)" className="hover:text-white">{business.phones.primary.display}</ContactLink>
-                <br />
-                <ContactLink kind="call" href={telLink(business.phones.secondary.tel)} label="Call secondary (footer)" className="hover:text-white">{business.phones.secondary.display}</ContactLink>
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-              <a href={`mailto:${business.email}`} className="break-all hover:text-white">{business.email}</a>
-            </li>
-            <li className="flex gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden />
-              <span>{business.hours.summary}</span>
-            </li>
-          </ul>
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <ContactLink kind="call" href={telLink()} label="Call (footer)" className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center text-sm font-semibold text-white transition-colors hover:border-brand/50 hover:bg-white/[0.08]">
+              <Phone className="h-5 w-5 text-brand" aria-hidden /> Call
+            </ContactLink>
+            <ContactLink kind="whatsapp" href={whatsappLink()} label="WhatsApp (footer)" className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center text-sm font-semibold text-white transition-colors hover:border-whatsapp/50 hover:bg-white/[0.08]">
+              <WhatsAppIcon className="h-5 w-5 text-whatsapp" /> WhatsApp
+            </ContactLink>
+            <a href={`mailto:${business.email}`} className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] px-2 py-4 text-center text-sm font-semibold text-white transition-colors hover:border-brand/50 hover:bg-white/[0.08]">
+              <Mail className="h-5 w-5 text-brand" aria-hidden /> Email
+            </a>
+            <p className="col-span-3 text-center text-xs text-white/50 sm:text-sm lg:text-right">
+              <ContactLink kind="call" href={telLink()} label="Call number (footer)" className="hover:text-white">{business.phones.primary.display}</ContactLink>
+              {" · "}
+              <ContactLink kind="call" href={telLink(business.phones.secondary.tel)} label="Call secondary (footer)" className="hover:text-white">{business.phones.secondary.display}</ContactLink>
+              <span className="hidden sm:inline">{" · "}<a href={`mailto:${business.email}`} className="hover:text-white">{business.email}</a></span>
+            </p>
+          </div>
         </div>
 
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {services.map((s) => (
-              <li key={s.slug}><Link href={`/services/${s.slug}`} className="hover:text-white">{s.navLabel}</Link></li>
-            ))}
-            <li><Link href="/refurbished-laptops" className="hover:text-white">Refurbished Laptops</Link></li>
-            <li><Link href="/rentals" className="hover:text-white">Rentals</Link></li>
-          </ul>
+        {/* Branches */}
+        <div className="grid gap-3 border-b border-white/10 py-10 sm:grid-cols-2 sm:gap-4">
+          {publishedBranches.map((b) => (
+            <div key={b.slug} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-leaf"><MapPin className="h-5 w-5" aria-hidden /></span>
+              <div className="min-w-0">
+                <Link href={`/locations/${b.slug}`} className="font-semibold text-white hover:text-brand">
+                  {b.shortName} <span className="text-xs font-medium uppercase tracking-wider text-white/45">· {b.role}</span>
+                </Link>
+                <address className="mt-1 text-sm not-italic leading-relaxed text-white/60">{fullAddress(b)}</address>
+                <ContactLink kind="directions" href={b.directionsUrl} label={`Directions ${b.shortName} (footer)`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-white">
+                  <Navigation className="h-3.5 w-3.5" aria-hidden /> Get directions
+                </ContactLink>
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li><Link href="/about" className="hover:text-white">About Us</Link></li>
-            <li><Link href="/services" className="hover:text-white">All Services</Link></li>
-            <li><Link href="/locations" className="hover:text-white">Our Locations</Link></li>
-            <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
-            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
-            <li><Link href="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
-          </ul>
-          <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-white">Areas we serve</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {serviceAreas.map((a) => (
-              <li key={a.slug}><Link href={`/service-areas/${a.slug}`} className="hover:text-white">{a.name}</Link></li>
-            ))}
-          </ul>
-          <h2 className="mt-8 text-sm font-semibold uppercase tracking-wider text-white">Brands we repair</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {brands.map((b) => (
-              <li key={b.slug}><Link href={`/brands/${b.slug}`} className="hover:text-white">{b.name} repair</Link></li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Our branches</h2>
-          <ul className="mt-4 space-y-6 text-sm">
-            {publishedBranches.map((b) => (
-              <li key={b.slug} className="flex gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
-                <div>
-                  <Link href={`/locations/${b.slug}`} className="font-semibold text-white hover:text-brand">{b.shortName} <span className="font-normal text-white/60">· {b.role}</span></Link>
-                  <address className="mt-1 not-italic leading-relaxed">{fullAddress(b)}</address>
-                  <ContactLink kind="directions" href={b.directionsUrl} label={`Directions ${b.shortName} (footer)`} className="mt-1 inline-block text-brand hover:text-white">
-                    Get directions →
-                  </ContactLink>
-                </div>
+        {/* Links */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 lg:grid-cols-[1fr_0.8fr_1.6fr]">
+          <nav aria-label="Services">
+            <h2 className={heading}>Services</h2>
+            <ul className="mt-4 space-y-2.5">
+              {svc.map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}`} className={link}>{s.navLabel}</Link></li>
+              ))}
+              <li>
+                <Link href="/services" className="inline-flex items-center gap-1 text-[0.92rem] font-semibold text-brand hover:text-white">
+                  All services <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </Link>
               </li>
-            ))}
-          </ul>
+            </ul>
+          </nav>
+          <nav aria-label="Company">
+            <h2 className={heading}>Company</h2>
+            <ul className="mt-4 space-y-2.5">
+              {company.map((c) => (
+                <li key={c.href}><Link href={c.href} className={link}>{c.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-span-2 space-y-8 lg:col-span-1">
+            <nav aria-label="Areas we serve">
+              <h2 className={heading}>Areas we serve</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {publishedBranches.map((b) => (
+                  <li key={b.slug}><Link href={`/locations/${b.slug}`} className={chip}>{b.shortName}</Link></li>
+                ))}
+                {serviceAreas.map((a) => (
+                  <li key={a.slug}><Link href={`/service-areas/${a.slug}`} className={chip}>{a.name}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Brands we repair">
+              <h2 className={heading}>Brands we repair</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {brands.map((b) => (
+                  <li key={b.slug}><Link href={`/brands/${b.slug}`} className={chip}>{b.slug === "macbook-repair" ? "MacBook" : b.name}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+
+      {/* Bottom bar */}
+      <div className="relative border-t border-white/10">
+        <div className="container-x flex flex-col items-center gap-3 py-6 text-center text-xs text-white/50 sm:flex-row sm:justify-between sm:text-left">
           <p>© {year} {business.name}, Chennai. All rights reserved.</p>
-          <p>
-            Website by{" "}
-            <a href={business.developer.url} target="_blank" rel="noopener" className="hover:text-white">{business.developer.name}</a>
-          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
+            <li>
+              Website by{" "}
+              <a href={business.developer.url} target="_blank" rel="noopener" className="font-semibold text-white/70 hover:text-white">{business.developer.name}</a>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

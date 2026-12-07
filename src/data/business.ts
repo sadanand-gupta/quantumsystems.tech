@@ -13,10 +13,12 @@ export const business = {
   tagline: "Laptop & computer sales, service and IT support in Chennai",
   description:
     "Quantum Systems is a Chennai laptop and computer service business with shops in Ashok Nagar and Pattabiram. We repair laptops, desktops, MacBooks and printers (including chip-level motherboard work), sell new and refurbished laptops, install software and rent out laptops, desktops and IT equipment.",
-  email: "quantumsystemsch@gmail.com",
+  email: "contact@quantumsystems.store",
+  /** Older address, still monitored. */
+  emailAlt: "quantumsystemsch@gmail.com",
   phones: {
     primary: { display: "+91 98405 15740", tel: "+919840515740" },
-    secondary: { display: "+91 73959 07775", tel: "+917395907775" },
+    secondary: { display: "+91 98405 15741", tel: "+919840515741" },
   },
   /** WhatsApp number without "+" (wa.me format). Old site uses this number for WhatsApp. */
   whatsapp: "919840515740",

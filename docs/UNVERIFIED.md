@@ -4,7 +4,7 @@
 |---|------|---------------------------|---------------------|-----------------|
 | 1 | Ashok Nagar house number | **83/2**, 1st Floor, 53rd Street, 7th Avenue | Old sales page says 83/1 | `src/data/locations.ts` |
 | 2 | Hours per branch | Mon–Sat 10:30–20:00, Sun closed (both) | Old site gives one set of hours, not per branch | `business.ts` / `locations.ts` |
-| 3 | Phone per branch | Both branches show +91 98405 15740 | Unknown which number belongs to which branch; 73959 07775 is the MD's number from the agreement | `locations.ts` |
+| 3 | Phone per branch | Both branches show +91 98405 15740; alternate +91 98405 15741 (both confirmed in use 7-Dec-2026) | Unknown which number belongs to which branch | `locations.ts` |
 | 4 | Pattabiram Google Maps listing | Map uses an address search, no lat/long | Pattabiram GBP not accessible; needs the exact pin | `locations.ts` (`geo`, `mapEmbed`) |
 | 5 | Branches 3 & 4 | Not published | No addresses supplied | `locations.ts` |
 | 6 | Testimonials (Prashanth, Sirajudeen S) | Shown on home page | Copied from the client's own old site; confirm they're genuine and that the customers allow it | `content.ts` |
@@ -14,7 +14,7 @@
 | 10 | Rentals still offered | All 5 rental types listed | From old site; confirm each is current | `content.ts` |
 | 11 | Refurbished stock, prices, warranty | Catalogue empty, "ask for stock" | No inventory supplied | `products.ts` |
 | 12 | Privacy policy & terms | Draft text | Agreement says client approves the privacy notice | `privacy-policy`, `terms` |
-| 13 | Email for enquiries | quantumsystemsch@gmail.com | Confirm form submissions should go here | Web3Forms key / webhook |
+| 13 | Email for enquiries | contact@quantumsystems.store (main) + quantumsystemsch@gmail.com | Confirmed 7-Dec-2026. The mailbox for contact@ must exist at the domain's email host | `ENQUIRY_TO` env var |
 | 14 | Languages | Schema says English and Tamil | Confirm staff assist in Tamil | `lib/seo.ts` |
 | 15 | Domain | quantumsystems.store | "Subject to availability and client approval" | `NEXT_PUBLIC_SITE_URL` |
 
