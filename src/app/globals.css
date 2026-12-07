@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens. Logo colours from quantumsystems.tech: cyan-blue #00A9E0 and green #8AC73E.
+ * brand-700 / green-700 are darker shades for text and buttons on white (WCAG AA).
+ * To re-theme, change these values only.
+ */
+@theme {
+  --color-ink: #0b1220;
+  --color-slate-ink: #172338;
+  --color-muted: #5b6577;
+  --color-line: #e3e8f0;
+  --color-soft: #f5f7fb;
+
+  --color-brand: #00a9e0;
+  --color-brand-50: #e9f8fd;
+  --color-brand-100: #ccf0fb;
+  --color-brand-600: #0090c2;
+  --color-brand-700: #00739c;
+  --color-brand-800: #075d7e;
+
+  --color-leaf: #8ac73e;
+  --color-leaf-50: #f2f9e8;
+  --color-leaf-700: #4f7a1a;
+
+  --color-whatsapp: #25d366;
+  --color-whatsapp-700: #128c4a;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply font-bold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand-700; }
+  .lead { @apply text-lg leading-relaxed text-muted; }
+  .card { @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]; }
+  .prose-qs p { @apply mb-4 leading-relaxed text-slate-ink/90; }
+  .prose-qs h2 { @apply mb-4 mt-10 text-2xl; }
+  .prose-qs h3 { @apply mb-2 mt-6 text-lg; }
+  .prose-qs ul { @apply mb-4 list-disc space-y-1 pl-5 text-slate-ink/90; }
+  .prose-qs a { @apply font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800; }
+}
+
+/* Leave room for the fixed mobile contact bar */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }

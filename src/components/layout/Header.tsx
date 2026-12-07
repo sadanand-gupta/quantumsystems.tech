@@ -1,0 +1,113 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { business, nav } from "@/data/business";
+import { whatsappLink, telLink } from "@/lib/whatsapp";
+import { ContactLink } from "@/components/ui/ContactLink";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { btn, cx } from "@/components/ui/styles";
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+        Skip to content
+      </a>
+      <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+        <Link href="/" className="shrink-0" aria-label={`${business.name} home`}>
+          <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} priority className="h-11 w-auto lg:h-12" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  aria-current={isActive(n.href) ? "page" : undefined}
+                  className={cx(
+                    "rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors",
+                    isActive(n.href) ? "text-brand-700" : "text-slate-ink hover:text-brand-700",
+                  )}
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          <ContactLink kind="whatsapp" href={whatsappLink()} label="WhatsApp (header)" className={cx(btn.base, btn.outline, "px-4 py-2.5")}>
+            <WhatsAppIcon className="h-4.5 w-4.5 text-whatsapp-700" /> WhatsApp
+          </ContactLink>
+          <ContactLink kind="call" href={telLink()} label="Call (header)" className={cx(btn.base, btn.primary, "px-4 py-2.5")}>
+            <Phone className="h-4 w-4" aria-hidden /> Call Now
+          </ContactLink>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <ContactLink kind="call" href={telLink()} label="Call (mobile header)" className="grid h-10 w-10 place-items-center rounded-xl bg-brand-700 text-white">
+            <Phone className="h-4.5 w-4.5" aria-hidden />
+            <span className="sr-only">Call Quantum Systems</span>
+          </ContactLink>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line text-ink"
+          >
+            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white lg:hidden">
+          <nav aria-label="Mobile" className="container-x py-6">
+            <ul className="divide-y divide-line">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    aria-current={isActive(n.href) ? "page" : undefined}
+                    className={cx("block py-4 text-lg font-semibold", isActive(n.href) ? "text-brand-700" : "text-ink")}
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 grid gap-3">
+              <ContactLink kind="call" href={telLink()} label="Call (mobile menu)" className={cx(btn.base, btn.primary)}>
+                <Phone className="h-4 w-4" aria-hidden /> Call {business.phones.primary.display}
+              </ContactLink>
+              <ContactLink kind="whatsapp" href={whatsappLink()} label="WhatsApp (mobile menu)" className={cx(btn.base, btn.whatsapp)}>
+                <WhatsAppIcon className="h-4.5 w-4.5" /> WhatsApp us
+              </ContactLink>
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

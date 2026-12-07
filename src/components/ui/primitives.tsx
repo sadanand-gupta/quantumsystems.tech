@@ -1,0 +1,94 @@
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { breadcrumbLd } from "@/lib/seo";
+
+import { cx } from "./styles";
+export { btn, cx } from "./styles";
+
+export function JsonLd({ data }: { data: object | object[] }) {
+  return (
+    <script
+      type="application/ld+json"
+      // eslint-disable-next-line react/no-danger
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+  const all = [{ name: "Home", path: "/" }, ...items];
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-1">
+          {all.map((it, i) => (
+            <li key={it.path} className="flex items-center gap-1">
+              {i > 0 && <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden />}
+              {i === all.length - 1 ? (
+                <span aria-current="page" className="font-medium text-ink">{it.name}</span>
+              ) : (
+                <Link href={it.path} className="hover:text-brand-700">{it.name}</Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <JsonLd data={breadcrumbLd(all)} />
+    </>
+  );
+}
+
+/** Standard inner-page header band. */
+export function PageHeader({
+  crumbs,
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  crumbs: { name: string; path: string }[];
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="border-b border-line bg-gradient-to-b from-brand-50/70 to-white">
+      <div className="container-x pb-12 pt-8 sm:pb-16">
+        <Breadcrumbs items={crumbs} />
+        <div className="mt-8 max-w-3xl">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h1 className="mt-2 text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">{title}</h1>
+          {intro && <p className="lead mt-4">{intro}</p>}
+          {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SectionHeading({ eyebrow, title, text, center }: { eyebrow?: string; title: string; text?: string; center?: boolean }) {
+  return (
+    <div className={cx("max-w-2xl", center && "mx-auto text-center")}>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h2 className="mt-2 text-3xl sm:text-[2.1rem] sm:leading-tight">{title}</h2>
+      {text && <p className="lead mt-3">{text}</p>}
+    </div>
+  );
+}
+
+export function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
+  return (
+    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+      {faqs.map((f) => (
+        <details key={f.q} className="group px-5 py-4 sm:px-6">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <h3 className="text-base font-semibold">{f.q}</h3>
+            <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand-700 transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}

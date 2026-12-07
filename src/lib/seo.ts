@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import { SITE_URL, business } from "@/data/business";
+import { publishedBranches, type Branch } from "@/data/locations";
+import { services, type Service } from "@/data/services";
+import type { Product } from "@/data/products";
+
+export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "" : path}`;
+
+const OG_IMAGE = "/images/business/laptops-hero.webp";
+
+/** Build per-page metadata with canonical, Open Graph and Twitter tags. */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image = OG_IMAGE,
+  noindex = false,
+  absoluteTitle = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  noindex?: boolean;
+  absoluteTitle?: boolean;
+}): Metadata {
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: absoluteUrl(path) },
+    openGraph: {
+      type: "website",
+      url: absoluteUrl(path),
+      siteName: business.name,
+      title,
+      description,
+      locale: "en_IN",
+      images: [{ url: image, alt: `${business.name}, Chennai` }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: noindex ? { index: false, follow: true } : undefined,
+  };
+}
+
+/* ---------- JSON-LD builders (only verified facts) ---------- */
+
+const orgId = `${SITE_URL}/#organization`;
+const branchId = (b: Branch) => `${SITE_URL}/locations/${b.slug}#business`;
+
+const openingHours = () =>
+  business.hours.schema.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days,
+    opens: h.opens,
+    closes: h.closes,
+  }));
+
+export function organizationLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": orgId,
+    name: business.name,
+    url: SITE_URL,
+    logo: absoluteUrl("/images/brand/quantum-systems-logo.png"),
+    email: business.email,
+    telephone: business.phones.primary.tel,
+    description: business.description,
+    sameAs: [business.oldWebsite],
+    contactPoint: [
+      { "@type": "ContactPoint", telephone: business.phones.primary.tel, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta"] },
+    ],
+    subOrganization: publishedBranches.map((b) => ({ "@id": branchId(b) })),
+  };
+}
+
+export function branchLd(b: Branch) {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["ComputerStore", "LocalBusiness"],
+    "@id": branchId(b),
+    name: b.name,
+    parentOrganization: { "@id": orgId },
+    url: absoluteUrl(`/locations/${b.slug}`),
+    image: absoluteUrl(OG_IMAGE),
+    logo: absoluteUrl("/images/brand/quantum-systems-logo.png"),
+    telephone: b.phone.tel,
+    email: business.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.street,
+      addressLocality: `${b.locality}, ${b.city}`,
+      addressRegion: b.region,
+      postalCode: b.postalCode,
+      addressCountry: b.country,
+    },
+    ...(b.geo ? { geo: { "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng } } : {}),
+    hasMap: b.gbpUrl ?? b.directionsUrl,
+    ...(b.gbpUrl ? { sameAs: [b.gbpUrl] } : {}),
+    knowsAbout: ["Laptop repair", "Desktop repair", "Chip-level motherboard repair", "Laptop service centre"],
+    openingHoursSpecification: openingHours(),
+    areaServed: [b.locality, ...b.nearby].map((n) => ({ "@type": "Place", name: `${n}, Chennai` })),
+    makesOffer: [...services.map((s) => s.name), "Refurbished & second-hand laptop sales", "Laptop and IT equipment rental"].map((n) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: n },
+    })),
+  };
+}
+
+export function serviceLd(s: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.name,
+    description: s.metaDescription,
+    url: absoluteUrl(`/services/${s.slug}`),
+    provider: publishedBranches.map((b) => ({ "@id": branchId(b) })),
+    areaServed: { "@type": "City", name: "Chennai" },
+  };
+}
+
+export function productLd(p: Product) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.title,
+    brand: { "@type": "Brand", name: p.brand },
+    model: p.model,
+    description: p.description,
+    image: p.images.map((i) => absoluteUrl(i)),
+    itemCondition: p.condition === "New" ? "https://schema.org/NewCondition" : "https://schema.org/RefurbishedCondition",
+    ...(p.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: p.price,
+            availability: p.availability === "sold_out" ? "https://schema.org/SoldOut" : p.availability === "limited" ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock",
+            url: absoluteUrl(`/refurbished-laptops/${p.slug}`),
+            seller: { "@id": orgId },
+          },
+        }
+      : {}),
+  };
+}
+
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: absoluteUrl(it.path) })),
+  };
+}
+
+export function faqLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
