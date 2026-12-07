@@ -30,6 +30,8 @@
 
   --radius-card: 1rem;
   --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 18 32 / 0.04), 0 18px 40px -16px rgb(0 115 156 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(0 144 194 / 0.55);
 }
 
 @layer base {
@@ -59,10 +61,53 @@
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8; }
-  .section { @apply py-16 sm:py-20 lg:py-24; }
-  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand-700; }
+  .section { @apply py-16 sm:py-20 lg:py-28; }
+  /* Pill eyebrow with brand dot */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/80 px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-brand-800;
+  }
+  .eyebrow::before {
+    content: ""; @apply h-1.5 w-1.5 rounded-full;
+    background: linear-gradient(135deg, var(--color-brand), var(--color-leaf));
+  }
+  .eyebrow-dark { @apply border-white/15 bg-white/5 text-white/80; }
   .lead { @apply text-lg leading-relaxed text-muted; }
-  .card { @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)]; }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-[box-shadow,border-color,transform] duration-200;
+  }
+  .card-hover { @apply hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-[var(--shadow-lift)]; }
+  /* Brand gradient text (dark shades so it passes contrast on white) */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-brand-700) 10%, var(--color-brand-600) 45%, var(--color-leaf-700) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .icon-chip {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white shadow-sm;
+    background: linear-gradient(135deg, var(--color-brand-600), var(--color-brand-700) 55%, var(--color-leaf-700));
+  }
+  /* Subtle grid background used in heroes */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(11 18 32 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 18 32 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 100%);
+  }
+  /* Gradient border ring for highlighted cards */
+  .ring-gradient { position: relative; }
+  .ring-gradient::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, var(--color-brand), transparent 40%, transparent 60%, var(--color-leaf));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
   .prose-qs p { @apply mb-4 leading-relaxed text-slate-ink/90; }
   .prose-qs h2 { @apply mb-4 mt-10 text-2xl; }
   .prose-qs h3 { @apply mb-2 mt-6 text-lg; }
@@ -77,3 +122,6 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .animate-rise { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }

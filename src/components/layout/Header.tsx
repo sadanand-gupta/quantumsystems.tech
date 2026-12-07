@@ -26,7 +26,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
@@ -43,8 +43,8 @@ export function Header() {
                   href={n.href}
                   aria-current={isActive(n.href) ? "page" : undefined}
                   className={cx(
-                    "rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors",
-                    isActive(n.href) ? "text-brand-700" : "text-slate-ink hover:text-brand-700",
+                    "rounded-full px-3.5 py-2 text-[0.9rem] font-semibold transition-colors",
+                    isActive(n.href) ? "bg-brand-50 text-brand-800" : "text-slate-ink/80 hover:bg-soft hover:text-ink",
                   )}
                 >
                   {n.label}

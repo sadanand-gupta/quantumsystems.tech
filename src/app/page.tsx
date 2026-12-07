@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Check, Cpu, Layers, MapPin, Navigation, Phone, Quote, Receipt, ShieldCheck, Store, Wrench } from "lucide-react";
 import { business } from "@/data/business";
 import { publishedBranches } from "@/data/locations";
-import { serviceCategories } from "@/data/services";
+import { serviceCategories, services } from "@/data/services";
+import { brands } from "@/data/brands";
 import { generalFaqs, processSteps, strengths, testimonials } from "@/data/content";
 import { refurbishedTypes, products } from "@/data/products";
 import { serviceAreas } from "@/data/areas";
@@ -13,7 +14,7 @@ import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { FaqList, JsonLd, SectionHeading } from "@/components/ui/primitives";
 import { btn, cx } from "@/components/ui/styles";
-import { BranchCard, CtaBand, ImageCard } from "@/components/home/blocks";
+import { BranchCard, CtaBand } from "@/components/home/blocks";
 import { ProductCard } from "@/components/products/ProductCard";
 
 export const metadata = pageMetadata({
@@ -25,6 +26,10 @@ export const metadata = pageMetadata({
 });
 
 const strengthIcons = [Cpu, Receipt, Layers, Wrench, Store, ShieldCheck];
+/** Bento: [feature 2×2] + 4 singles, then [wide refurbished] + 2 singles. Indexes into serviceCategories. */
+const BENTO_ORDER = [0, 2, 1, 3, 5, 4, 6, 7];
+const POPULAR = ["laptop-screen-replacement", "laptop-battery-charging-repair", "laptop-keyboard-replacement", "laptop-hinge-body-repair", "laptop-overheating-service", "laptop-water-damage-repair", "laptop-ssd-ram-upgrade", "windows-installation-virus-removal", "data-recovery"];
+const popular = POPULAR.map((s) => services.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 export default function HomePage() {
   const featured = products.filter((p) => p.availability !== "sold_out").slice(0, 3);
@@ -32,23 +37,27 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50 via-white to-white">
-        <div aria-hidden className="pointer-events-none absolute -right-40 top-10 h-[28rem] w-[28rem] rounded-full bg-brand/10 blur-3xl" />
-        <div className="container-x relative grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-20">
+        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 -top-20 h-[30rem] w-[30rem] rounded-full bg-brand/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute right-[30%] top-40 h-72 w-72 rounded-full bg-leaf/15 blur-3xl" />
+        <div className="container-x relative grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
           <div className="animate-rise">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-xs font-semibold text-brand-800">
-              <MapPin className="h-3.5 w-3.5" aria-hidden /> Ashok Nagar · Pattabiram · Chennai
-            </p>
-            <h1 className="mt-5 text-[2.15rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-              Laptop &amp; computer service centre in <span className="text-brand-700">Chennai</span>
+            <Link href="/locations" className="group inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/90 py-1 pl-1 pr-3 text-xs font-semibold text-slate-ink shadow-sm backdrop-blur hover:border-brand">
+              <span className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">2 branches</span>
+              Pattabiram · Ashok Nagar, Chennai
+              <ArrowRight className="h-3.5 w-3.5 text-brand-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+            <h1 className="mt-6 text-[2.4rem] leading-[1.05] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[4rem]">
+              Laptop &amp; computer service centre in <span className="text-gradient">Chennai</span>
             </h1>
-            <p className="lead mt-5 max-w-xl">
-              Reliable laptop repairs, computer servicing, hardware upgrades, refurbished laptops and IT support from Quantum Systems, with chip-level motherboard expertise for HP, Dell, Lenovo, Acer, ASUS and Apple.
+            <p className="lead mt-6 max-w-xl">
+              Repairs, chip-level motherboard service, upgrades, refurbished laptops and IT support for HP, Dell, Lenovo, Acer, ASUS and Apple, with an honest diagnosis before any work starts.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className={cx(btn.base, btn.primary, "px-6")}>Book a Service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-              <Link href="/refurbished-laptops" className={cx(btn.base, btn.outline, "px-6")}>Explore Refurbished Laptops</Link>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/contact" className={cx(btn.base, btn.primary, "px-7 py-3.5")}>Book a Service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              <Link href="/refurbished-laptops" className={cx(btn.base, btn.outline, "px-7 py-3.5")}>Explore Refurbished Laptops</Link>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
               <ContactLink kind="call" href={telLink()} label="Call (hero)" className="inline-flex items-center gap-2 text-ink hover:text-brand-700">
                 <Phone className="h-4 w-4 text-brand-700" aria-hidden /> {business.phones.primary.display}
               </ContactLink>
@@ -60,51 +69,101 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-3xl border border-line bg-white shadow-[var(--shadow-card)]">
-              <Image
-                src="/images/business/laptops-hero.webp"
-                alt="Laptops serviced and sold at Quantum Systems"
-                width={1600}
-                height={800}
-                priority
-                fetchPriority="high"
-                sizes="(min-width:1024px) 46vw, 100vw"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 left-4 right-4 grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white/95 text-center shadow-[var(--shadow-card)] backdrop-blur sm:left-8 sm:right-8">
-              {["Sales", "Service", "Rentals"].map((t) => (
-                <div key={t} className="px-2 py-3">
-                  <p className="text-sm font-bold text-ink">{t}</p>
+
+          <div className="relative lg:pl-4">
+            <div className="ring-gradient relative rounded-[2rem] bg-white/70 p-2.5 shadow-[var(--shadow-lift)] backdrop-blur">
+              <div className="overflow-hidden rounded-[1.6rem] border border-line bg-white">
+                <Image
+                  src="/images/business/laptops-hero.webp"
+                  alt="Laptops serviced and sold at Quantum Systems"
+                  width={1600}
+                  height={800}
+                  priority
+                  fetchPriority="high"
+                  sizes="(min-width:1024px) 46vw, 100vw"
+                  className="h-auto w-full object-cover"
+                />
+                <div className="grid grid-cols-3 divide-x divide-line border-t border-line text-center">
+                  {[["Sales", "New & refurbished"], ["Service", "All brands"], ["Rentals", "Laptops & IT"]].map(([t, s]) => (
+                    <div key={t} className="px-2 py-3.5">
+                      <p className="text-sm font-bold text-ink">{t}</p>
+                      <p className="text-xs text-muted">{s}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+            </div>
+            <div className="animate-floaty absolute -left-3 top-6 hidden items-center gap-3 rounded-2xl border border-line bg-white/95 p-3 pr-4 shadow-[var(--shadow-lift)] backdrop-blur sm:flex lg:-left-8">
+              <span className="icon-chip h-9 w-9 rounded-lg"><Cpu className="h-4.5 w-4.5" aria-hidden /></span>
+              <span className="text-sm font-bold leading-tight text-ink">Chip-level<br /><span className="font-medium text-muted">motherboard repair</span></span>
+            </div>
+            <div className="animate-floaty absolute -right-2 bottom-24 hidden items-center gap-3 rounded-2xl border border-line bg-white/95 p-3 pr-4 shadow-[var(--shadow-lift)] backdrop-blur [animation-delay:1.5s] sm:flex lg:-right-6">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-leaf-50 text-leaf-700"><Receipt className="h-4.5 w-4.5" aria-hidden /></span>
+              <span className="text-sm font-bold leading-tight text-ink">Estimate first<br /><span className="font-medium text-muted">you approve, we repair</span></span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* TRUST STRIP */}
-      <section aria-label="What we offer" className="border-b border-line bg-white">
-        <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-4 py-8 text-sm font-semibold text-slate-ink sm:grid-cols-3 lg:grid-cols-6">
-          {["Hardware diagnostics", "Laptop & desktop repair", "Chip-level service", "Refurbished laptops", "Software & IT support", "2 branches in Chennai"].map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf-50 text-leaf-700"><Check className="h-3.5 w-3.5" aria-hidden /></span>
-              {t}
-            </li>
-          ))}
-        </ul>
+      {/* BRAND STRIP */}
+      <section aria-label="Brands we repair" className="border-b border-line bg-white">
+        <div className="container-x flex flex-col items-center gap-6 py-10 lg:flex-row lg:justify-between">
+          <p className="shrink-0 text-sm font-semibold text-muted">Repairs &amp; upgrades for every major brand</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:gap-x-14">
+            {brands.map((b) => (
+              <li key={b.slug}>
+                <Link href={`/brands/${b.slug}`} className="text-xl font-extrabold tracking-tight text-slate-ink/35 transition-colors hover:text-brand-700 sm:text-2xl">
+                  {b.slug === "macbook-repair" ? "MacBook" : b.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* SERVICES */}
+      {/* SERVICES: bento */}
       <section className="section">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="What we do" title="Repairs, sales and support for every computer you own" text="From a cracked screen to a dead motherboard, slow software or a laptop for your next semester." />
-            <Link href="/services" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline">All services <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <SectionHeading eyebrow="What we do" title="Everything your laptop or desktop needs, under one roof" text="From a cracked screen to a dead motherboard, slow software or a laptop for your next semester." />
+            <Link href="/services" className={cx(btn.base, btn.outline, "px-5 py-2.5 text-sm")}>All services <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceCategories.map((c) => <ImageCard key={c.href} {...c} />)}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4">
+            {BENTO_ORDER.map((idx) => serviceCategories[idx]).map((c, i) => {
+              const feature = i === 0;
+              const wide = i === 5;
+              return (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className={cx(
+                    "group card card-hover relative flex overflow-hidden",
+                    feature ? "flex-col sm:col-span-2 lg:row-span-2" : wide ? "flex-col sm:col-span-2 sm:flex-row" : "flex-col",
+                  )}
+                >
+                  <div className={cx("relative overflow-hidden bg-soft", feature ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : wide ? "aspect-[16/10] sm:aspect-auto sm:w-1/2" : "aspect-[16/10]")}>
+                    <Image src={c.image} alt="" fill sizes={feature ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                    {feature && <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />}
+                  </div>
+                  <div className={cx("flex flex-col p-5", feature && "lg:absolute lg:inset-x-0 lg:bottom-0 lg:p-8", wide && "sm:w-1/2 sm:justify-center sm:p-7")}>
+                    {feature && <span className="mb-3 hidden w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur lg:inline-block">Most requested</span>}
+                    <h3 className={cx("text-lg", feature && "lg:text-3xl lg:text-white")}>{c.title}</h3>
+                    <p className={cx("mt-2 text-[0.95rem] leading-relaxed text-muted", feature && "lg:max-w-md lg:text-white/80")}>{c.text}</p>
+                    <span className={cx("mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700", feature && "lg:text-white")}>
+                      Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center gap-2.5">
+            <span className="mr-1 text-sm font-semibold text-muted">Popular repairs:</span>
+            {popular.map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-slate-ink shadow-sm transition-colors hover:border-brand-100 hover:bg-brand-50 hover:text-brand-800">
+                {s.navLabel}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -114,16 +173,16 @@ export default function HomePage() {
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow="Why Quantum Systems" title="Honest diagnosis. Repairs done properly." text="We find the actual fault, explain it in plain language and agree the estimate with you before we touch the device." />
-            <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-white">
-              <Image src="/images/services/chip-level-repair.webp" alt="Chip-level motherboard repair" width={626} height={417} sizes="(min-width:1024px) 40vw, 100vw" className="h-auto w-full" />
+            <div className="ring-gradient mt-8 overflow-hidden rounded-3xl bg-white p-2 shadow-[var(--shadow-lift)]">
+              <Image src="/images/services/chip-level-repair.webp" alt="Chip-level motherboard repair" width={626} height={417} sizes="(min-width:1024px) 40vw, 100vw" className="h-auto w-full rounded-[1.25rem]" />
             </div>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {strengths.map((s, i) => {
               const Icon = strengthIcons[i % strengthIcons.length];
               return (
-                <li key={s.title} className="card p-6">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700"><Icon className="h-5 w-5" aria-hidden /></span>
+                <li key={s.title} className="card card-hover p-6">
+                  <span className="icon-chip"><Icon className="h-5 w-5" aria-hidden /></span>
                   <h3 className="mt-4 text-lg">{s.title}</h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
                 </li>
@@ -169,18 +228,21 @@ export default function HomePage() {
       </section>
 
       {/* PROCESS */}
-      <section className="section bg-ink text-white">
-        <div className="container-x">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-brand">How a repair works</p>
-            <h2 className="mt-2 text-3xl text-white sm:text-[2.1rem]">Six clear steps, no surprises</h2>
+      <section className="section relative overflow-hidden bg-ink text-white">
+        <div aria-hidden className="bg-grid-dark pointer-events-none absolute inset-0" />
+        <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-brand/20 blur-3xl" />
+        <div className="container-x relative">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow eyebrow-dark">How a repair works</p>
+            <h2 className="mt-4 text-3xl text-white sm:text-[2.5rem] sm:leading-[1.1]">Six clear steps. <span className="bg-gradient-to-r from-brand to-leaf bg-clip-text text-transparent">No surprises.</span></h2>
+            <p className="mt-4 text-lg text-white/65">You always know what's wrong and what it costs before we start.</p>
           </div>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((s, i) => (
-              <li key={s.title} className="bg-ink p-6">
-                <span className="text-sm font-bold text-leaf">Step {String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-lg text-white">{s.title}</h3>
-                <p className="mt-1.5 text-white/70">{s.text}</p>
+              <li key={s.title} className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:border-brand/40 hover:bg-white/[0.07]">
+                <span className="bg-gradient-to-br from-brand to-leaf bg-clip-text text-4xl font-extrabold text-transparent">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-lg text-white">{s.title}</h3>
+                <p className="mt-1.5 text-white/65">{s.text}</p>
               </li>
             ))}
           </ol>

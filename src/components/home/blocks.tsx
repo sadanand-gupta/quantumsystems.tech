@@ -10,7 +10,7 @@ import { telLink, whatsappLink } from "@/lib/whatsapp";
 
 export function ImageCard({ title, text, href, image, cta = "Learn more" }: { title: string; text: string; href: string; image: string; cta?: string }) {
   return (
-    <Link href={href} className="group card flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
+    <Link href={href} className="group card card-hover flex flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden bg-soft">
         <Image src={image} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       </div>
@@ -27,7 +27,7 @@ export function ImageCard({ title, text, href, image, cta = "Learn more" }: { ti
 
 export function BranchCard({ b, showMap = false }: { b: Branch; showMap?: boolean }) {
   return (
-    <article className="card flex flex-col overflow-hidden">
+    <article className="card card-hover flex flex-col overflow-hidden">
       {showMap && (
         <iframe
           title={`Map of ${b.name}`}
@@ -74,11 +74,12 @@ export function CtaBand({
   return (
     <section className="section pt-0">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-14">
-          <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand/25 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-leaf/15 blur-3xl" />
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-white sm:px-14 sm:py-16">
+          <div aria-hidden className="bg-grid-dark pointer-events-none absolute inset-0" />
+          <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-leaf/20 blur-3xl" />
           <div className="relative max-w-2xl">
-            <h2 className="text-2xl text-white sm:text-3xl">{title}</h2>
+            <h2 className="text-3xl text-white sm:text-[2.5rem] sm:leading-[1.1]">{title}</h2>
             <p className="mt-3 text-white/75">{text}</p>
           </div>
           <div className="relative mt-8 flex flex-wrap gap-3">
