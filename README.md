@@ -87,3 +87,12 @@ Create a GA4 property and web stream. Set `NEXT_PUBLIC_GA_ID=G-XXXXXXX`. The sit
 - `docs/ASSET-MANIFEST.md`: every image, its source and where it's used
 - `docs/UNVERIFIED.md`: details the client must confirm before launch
 - `CLAUDE-SEO.md`: local SEO playbook (target areas, keyword map, rules, GBP tasks)
+
+## Bing / IndexNow
+`public/591f080f6f32b78792b66094e7651969.txt` is the IndexNow key. It's public by design; don't delete it.
+After each deploy, notify Bing (and Yandex/Seznam/Naver) about the pages:
+```bash
+npm run indexnow                                  # all URLs in the live sitemap
+npm run indexnow -- /services/data-recovery       # only specific pages
+```
+Google doesn't use IndexNow. For Google, use the sitemap and URL Inspection in Search Console.
