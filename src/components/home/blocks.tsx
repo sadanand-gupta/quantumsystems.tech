@@ -38,7 +38,7 @@ export function BranchCard({ b, showMap = false }: { b: Branch; showMap?: boolea
         />
       )}
       <div className="flex flex-1 flex-col p-6">
-        <p className="eyebrow text-xs">{b.role}</p>
+        <p className="eyebrow w-fit text-[0.68rem]">{b.role}</p>
         <h3 className="mt-1 text-xl">
           <Link href={`/locations/${b.slug}`} className="hover:text-brand-700">Quantum Systems, {b.shortName}</Link>
         </h3>

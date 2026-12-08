@@ -51,11 +51,11 @@ export default function ServicesPage() {
             <div>
               <SectionHeading eyebrow="Sales & rentals" title="Buy or rent" />
               <div className="mt-8 grid gap-4">
-                <Link href="/refurbished-laptops" className="card flex items-center justify-between gap-4 p-6 hover:border-brand">
+                <Link href="/refurbished-laptops" className="card card-hover flex items-center justify-between gap-4 p-6 hover:border-brand-100">
                   <span><span className="block text-lg font-bold">New & refurbished laptops</span><span className="text-muted">Laptops and desktops from HP, Dell, Lenovo, Acer, ASUS and Apple.</span></span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-brand-700" aria-hidden />
                 </Link>
-                <Link href="/rentals" className="card flex items-center justify-between gap-4 p-6 hover:border-brand">
+                <Link href="/rentals" className="card card-hover flex items-center justify-between gap-4 p-6 hover:border-brand-100">
                   <span><span className="block text-lg font-bold">Rentals</span><span className="text-muted">{rentals.map((r) => r.name.replace(" Rental", "")).join(", ")}.</span></span>
                   <ArrowRight className="h-5 w-5 shrink-0 text-brand-700" aria-hidden />
                 </Link>

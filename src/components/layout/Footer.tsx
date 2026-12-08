@@ -51,10 +51,10 @@ export function Footer() {
               <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} className="h-9 w-auto sm:h-10" />
             </Link>
             <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed">
-              Laptop &amp; computer service centre in Chennai: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
+              Expert laptop &amp; computer service centre in Chennai, established {business.foundedDisplay} with {business.expertiseYears} years of expertise: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60">
-              <Clock className="h-4 w-4 text-leaf" aria-hidden /> {business.hours.summary}
+              <Clock className="h-4 w-4 text-leaf" aria-hidden /> {business.hours.summary} · Online enquiries 24/7
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">

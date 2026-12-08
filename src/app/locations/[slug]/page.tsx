@@ -25,12 +25,12 @@ const META: Record<string, { title: string; description: string }> = {
   "ashok-nagar": {
     title: "Laptop Service Centre in Ashok Nagar, Chennai",
     description:
-      "Quantum Systems head office, No. 83/2, 1st Floor, 53rd Street, 7th Avenue, Ashok Nagar, Chennai 600083. Laptop & desktop repair, chip-level service, refurbished laptops. Call or WhatsApp.",
+      "Best laptop service centre in Ashok Nagar, Chennai: Quantum Systems head office, 53rd Street, 7th Avenue. Expert chip-level technicians, 7 years of expertise, all brands.",
   },
   pattabiram: {
     title: "Laptop Service Centre in Pattabiram",
     description:
-      "Quantum Systems, No. 478, CTH Road, Pattabiram, Chennai 600072. Laptop and computer repair, upgrades, data recovery and refurbished laptops for Pattabiram, Avadi, Hindu College and nearby areas.",
+      "Best laptop service centre in Pattabiram: Quantum Systems, 478 CTH Road. Expert chip-level technicians, 7 years of expertise, all brands. Serving Avadi, Hindu College & nearby.",
   },
 };
 
@@ -51,8 +51,8 @@ export default async function BranchPage({ params }: Props) {
     <>
       <PageHeader
         crumbs={[{ name: "Locations", path: "/locations" }, { name: b.shortName, path: `/locations/${b.slug}` }]}
-        eyebrow={`${b.role} · ${b.locality}, Chennai`}
-        title={b.slug === "pattabiram" ? "Laptop & computer service centre in Pattabiram" : "Laptop & computer service centre in Ashok Nagar, Chennai"}
+        eyebrow={`${business.claim} laptop service centre · ${b.locality}`}
+        title={b.slug === "pattabiram" ? "Expert laptop & computer service centre in Pattabiram" : "Expert laptop & computer service centre in Ashok Nagar, Chennai"}
         intro={b.intro}
       >
         <ContactLink kind="directions" href={b.directionsUrl} label={`Directions header ${b.shortName}`} className={cx(btn.base, btn.primary)}>
@@ -100,14 +100,14 @@ export default async function BranchPage({ params }: Props) {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="card flex h-full items-center justify-between gap-3 p-5 hover:border-brand">
+                <Link href={`/services/${s.slug}`} className="card card-hover flex h-full items-center justify-between gap-3 p-5 hover:border-brand-100">
                   <span><span className="block font-semibold">{s.name}</span><span className="text-sm text-muted">{s.summary}</span></span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-brand-700" aria-hidden />
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/refurbished-laptops" className="card flex h-full items-center justify-between gap-3 p-5 hover:border-brand">
+              <Link href="/refurbished-laptops" className="card card-hover flex h-full items-center justify-between gap-3 p-5 hover:border-brand-100">
                 <span><span className="block font-semibold">Refurbished & second-hand laptops</span><span className="text-sm text-muted">Ask for current stock.</span></span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-brand-700" aria-hidden />
               </Link>
@@ -129,7 +129,7 @@ export default async function BranchPage({ params }: Props) {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {areas.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/service-areas/${a.slug}`} className="card flex items-center justify-between p-5 font-semibold hover:border-brand">
+                  <Link href={`/service-areas/${a.slug}`} className="card card-hover flex items-center justify-between p-5 font-semibold hover:border-brand-100">
                     {a.name} <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
                   </Link>
                 </li>

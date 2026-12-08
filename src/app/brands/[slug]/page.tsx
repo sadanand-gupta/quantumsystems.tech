@@ -104,7 +104,7 @@ export default async function BrandPage({ params }: Props) {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {svc.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="card flex h-full items-center justify-between gap-3 p-5 hover:border-brand">
+                <Link href={`/services/${s.slug}`} className="card card-hover flex h-full items-center justify-between gap-3 p-5 hover:border-brand-100">
                   <span className="font-semibold">{b.name} {s.navLabel.toLowerCase()}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-brand-700" aria-hidden />
                 </Link>

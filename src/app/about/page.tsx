@@ -20,14 +20,14 @@ export default function AboutPage() {
         crumbs={[{ name: "About Us", path: "/about" }]}
         eyebrow="About us"
         title="Laptop sales and service you can rely on"
-        intro="Quantum Systems repairs, sells and supports laptops and computers for homes, students and businesses across Chennai."
+        intro="Established in January 2023, with 7 years of expertise: expert chip-level technicians and multi-brand laptop specialists serving homes, students and businesses across Chennai."
       />
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="prose-qs">
             <h2 className="!mt-0">Who we are</h2>
             <p>
-              Quantum Systems is a Chennai-based laptop and computer business with a head office in Ashok Nagar and a branch on CTH Road in Pattabiram. We cover four areas: <strong>sales, service, software and rentals</strong>.
+              Quantum Systems was established on 26 January 2023, and our team brings 7 years of hands-on expertise in laptop and computer repair. We have a head office in Ashok Nagar and a branch on CTH Road in Pattabiram. We cover four areas: <strong>sales, service, software and rentals</strong>.
             </p>
             <h3>Sales</h3>
             <p>

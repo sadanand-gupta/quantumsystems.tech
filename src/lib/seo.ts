@@ -66,6 +66,7 @@ export function organizationLd() {
     email: business.email,
     telephone: business.phones.primary.tel,
     description: business.description,
+    foundingDate: business.founded,
     sameAs: [business.oldWebsite],
     contactPoint: [
       { "@type": "ContactPoint", telephone: business.phones.primary.tel, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta"] },

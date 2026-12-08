@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Info } from "lucide-react";
 import { getArea, serviceAreas } from "@/data/areas";
+import { business } from "@/data/business";
 import { getBranch } from "@/data/locations";
 import { services } from "@/data/services";
 import { brands } from "@/data/brands";
@@ -34,6 +35,7 @@ export default async function AreaPage({ params }: Props) {
   const top = services;
   const faqs = [
     ...a.faqs,
+    { q: `Why do ${a.name} customers choose Quantum Systems?`, a: `Expert chip-level technicians and multi-brand laptop specialists with ${business.expertiseYears} years of expertise (established ${business.foundedDisplay}). Every type of laptop repair and all desktop services, with the diagnosis and estimate before any work starts. Online enquiries are open 24/7 on WhatsApp.` },
     { q: `Where can I get a laptop battery replaced or a charging problem fixed near ${a.name}?`, a: `At our ${branch.shortName} branch, ${branch.street}. Send your laptop model on WhatsApp first and we'll check battery availability.` },
     { q: `Do you sell second-hand or refurbished laptops near ${a.name}?`, a: `Yes, we sell refurbished, pre-owned and new laptops. Stock changes often, so message us your budget and needs and we'll share what's available at ${branch.shortName}.` },
     { q: `Is there a Dell, HP or Lenovo laptop service centre near ${a.name}?`, a: `Quantum Systems is an independent repair shop, not a brand-authorised centre. We repair Dell, HP, Lenovo, Acer, ASUS and Apple laptops that are out of warranty. For warranty claims, contact the brand.` },
@@ -82,7 +84,7 @@ export default async function AreaPage({ params }: Props) {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {top.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="card flex h-full items-center justify-between gap-3 p-5 hover:border-brand">
+                <Link href={`/services/${s.slug}`} className="card card-hover flex h-full items-center justify-between gap-3 p-5 hover:border-brand-100">
                   <span><span className="block font-semibold">{s.name}</span><span className="text-sm text-muted">{s.summary}</span></span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-brand-700" aria-hidden />
                 </Link>

@@ -31,18 +31,23 @@ export default function LocationsPage() {
         <div className="container-x">
           <SectionHeading
             eyebrow="Nearby areas"
-            title="Areas served from our Pattabiram branch"
-            text="We don't have shops in these localities. They're nearby areas whose customers usually visit our Pattabiram branch."
+            title="Neighbourhoods served by each branch"
+            text="These neighbourhoods are close to one of our two shops. Each page tells you which branch is nearest."
           />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceAreas.map((a) => (
-              <li key={a.slug}>
-                <Link href={`/service-areas/${a.slug}`} className="card flex items-center justify-between p-5 font-semibold hover:border-brand">
-                  {a.name} <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {publishedBranches.map((b) => (
+            <div key={b.slug} className="mt-10">
+              <h3 className="text-lg">Near our {b.shortName} {b.role === "Head office" ? "head office" : "branch"}</h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {serviceAreas.filter((a) => a.branch === b.slug).map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/service-areas/${a.slug}`} className="card card-hover flex items-center justify-between p-5 font-semibold">
+                      {a.name} <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
       <CtaBand />

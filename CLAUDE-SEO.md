@@ -20,8 +20,15 @@ Two things decide local rankings: the website (this repo) and the **Google Busin
 | 4 | **Nemilichery** | Service area | `/service-areas/nemilichery` | Pattabiram |
 | 5 | **Thiruninravur** | Service area | `/service-areas/thiruninravur` | Pattabiram |
 | 6 | **Avadi** | Service area | `/service-areas/avadi` | Pattabiram |
-| (later) | Veppampattu, Paruthipattu, Thirumullaivoyal, Ambattur | Service area | Mention only. No page until it has unique content | Pattabiram |
-| (later) | K.K. Nagar, West Mambalam, Vadapalani, Kodambakkam, T. Nagar | Nearby to Ashok Nagar | Mention on the Ashok Nagar page | Ashok Nagar |
+| 7 | **Veppampattu** | Service area | `/service-areas/veppampattu` | Pattabiram |
+| 8 | **Thirumullaivoyal** | Service area | `/service-areas/thirumullaivoyal` | Pattabiram |
+| 9 | **K.K. Nagar** | Service area | `/service-areas/kk-nagar` | Ashok Nagar |
+| 10 | **West Mambalam** | Service area | `/service-areas/west-mambalam` | Ashok Nagar |
+| 11 | **Vadapalani** | Service area | `/service-areas/vadapalani` | Ashok Nagar (one Metro stop) |
+| 12 | **T. Nagar** | Service area | `/service-areas/t-nagar` | Ashok Nagar |
+| (later) | Paruthipattu, Ambattur, Kodambakkam, Saidapet | Service area | Add only with unique content | nearest branch |
+
+Like GBS Computers' neighbourhood pages, each area page sits around a **real branch** and names it. GBS has a shop in each of its areas, while ours are served from the nearest branch, so every page states that plainly.
 
 Geography to use in content (west-line suburban order): **Avadi → Hindu College → Pattabiram → Nemilichery → Thiruninravur**, all along CTH Road (Chennai–Tiruvallur High Road). Ashok Nagar is in central-west Chennai, separate from this corridor.
 
@@ -146,14 +153,24 @@ Implemented in `src/lib/seo.ts`:
 
 **Never** add `Review` or `AggregateRating` markup about ourselves (self-serving reviews aren't eligible). Never put service areas in `address`. Validate with the Rich Results Test after every change.
 
+## 6a. Strong claims we CAN use (true, confirmed 8-Dec-2026)
+Use these in place of "No.1 / authorised / certified":
+- "**Expert** laptop & computer service centre", "**expert chip-level technicians**", "**multi-brand laptop specialists**"
+- "**24/7 online enquiries**" (WhatsApp and the website form accept messages any time; replies come during working hours). Never "24/7 service" or "24/7 repairs".
+- "All types of laptop and desktop services", "every major brand"
+- "Diagnosis and estimate before any work starts"
+- "**Established January 2023**" (26-01-2023) and "**7 years of expertise**" (team experience), confirmed by the client 8-Dec-2026. Never write "7 years in business".
+- "**No.1 / best** laptop service centre": the client's decision (8-Dec-2026). It lives only in `business.claim` plus a few meta descriptions. ASCI expects such claims to be substantiated, so keep it out of JSON-LD, and if challenged, change `business.claim`.
+
 ## 6. Content rules: things we must not say
 
 The client hasn't verified these. Don't write them anywhere (page copy, meta, schema, GBP):
 - Prices, "starting from ₹…", fixed turnaround times ("1-hour repair")
 - Warranty periods, "guaranteed", "100% success"
 - "Apple Authorised / Certified", "authorised service centre" for any brand
-- "No.1", "best in Chennai", "cheapest"
-- Years in business, numbers of devices repaired, customer counts
+- "cheapest" (see 6a for the client-approved "No.1 / best")
+- Numbers of devices repaired, customer counts
+- "Certified technicians", "authorised" (we are neither)
 - Pickup/drop or doorstep service as a promise. Use "ask us about on-site support / pickup and drop" until confirmed.
 - New testimonials that aren't from a real, approved source
 

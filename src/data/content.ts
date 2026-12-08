@@ -76,10 +76,10 @@ export const processSteps = [
 
 /** Strengths stated on the old site, worded without unverifiable claims. */
 export const strengths = [
-  { title: "Chip-level expertise", text: "Component-level motherboard diagnosis, with BGA rework and diagnostic equipment, so a single faulty part doesn't mean a new board." },
+  { title: "Expert chip-level technicians", text: "Component-level motherboard diagnosis and repair with BGA rework and diagnostic equipment, so a single faulty part doesn't mean a new board." },
   { title: "Clear, upfront estimates", text: "We explain the diagnosis and the estimate before any work begins. No surprises." },
-  { title: "All major brands", text: "HP, Dell, Lenovo, Acer, ASUS and Apple laptops, plus desktops and printers." },
-  { title: "Sales, service & rentals", text: "Repairs, upgrades, new and refurbished laptops, software and rentals from one place." },
-  { title: "Two Chennai branches", text: "Ashok Nagar head office and Pattabiram branch on CTH Road." },
+  { title: "Multi-brand laptop specialists", text: "Dell, HP, Lenovo, Acer, ASUS and Apple MacBook: every type of laptop repair, plus all desktop services and printers." },
+  { title: "7 years of expertise", text: "Established in January 2023, our team brings 7 years of hands-on experience repairing laptops and desktops of every brand." },
+  { title: "24/7 online enquiries", text: "Message us on WhatsApp or send the website form any time, day or night. We reply during working hours, Mon–Sat 10:30 AM–8:00 PM." },
   { title: "After-sales support", text: "Help after your repair or purchase. Just call or WhatsApp. Ask us about on-site support and pickup and drop." },
 ];

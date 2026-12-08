@@ -20,7 +20,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 export const metadata = pageMetadata({
   title: "Laptop Service Centre Pattabiram & Ashok Nagar | Quantum Systems",
   description:
-    "Laptop and computer repair, chip-level motherboard service, refurbished laptops and IT support in Chennai. Visit Quantum Systems in Ashok Nagar or Pattabiram, or call / WhatsApp us.",
+    "Best laptop service centre in Pattabiram & Ashok Nagar, Chennai: expert chip-level technicians, 7 years of expertise, all brands, refurbished laptops. WhatsApp us 24/7.",
   path: "/",
   absoluteTitle: true,
 });
@@ -43,16 +43,21 @@ export default function HomePage() {
         <div className="container-x relative grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
           <div className="animate-rise">
             <Link href="/locations" className="group inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white/90 py-1 pl-1 pr-3 text-xs font-semibold text-slate-ink shadow-sm backdrop-blur hover:border-brand">
-              <span className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">2 branches</span>
-              Pattabiram · Ashok Nagar, Chennai
+              <span className="rounded-full bg-gradient-to-r from-brand-700 to-leaf-700 px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">{business.claim} choice</span>
+              Best laptop service centre · Pattabiram &amp; Ashok Nagar
               <ArrowRight className="h-3.5 w-3.5 text-brand-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <h1 className="mt-6 text-[2.4rem] leading-[1.05] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[4rem]">
-              Laptop &amp; computer service centre in <span className="text-gradient">Chennai</span>
+              Expert laptop &amp; computer service centre in <span className="text-gradient">Chennai</span>
             </h1>
             <p className="lead mt-6 max-w-xl">
-              Repairs, chip-level motherboard service, upgrades, refurbished laptops and IT support for HP, Dell, Lenovo, Acer, ASUS and Apple, with an honest diagnosis before any work starts.
+              Expert repairs, chip-level motherboard service, upgrades, refurbished laptops and IT support for HP, Dell, Lenovo, Acer, ASUS and Apple, with an honest diagnosis before any work starts.
             </p>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-ink">
+              {[`${business.expertiseYears} years of expertise`, "Expert chip-level technicians", "Multi-brand laptop specialists", "24/7 online enquiries"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-leaf-700" aria-hidden />{t}</li>
+              ))}
+            </ul>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact" className={cx(btn.base, btn.primary, "px-7 py-3.5")}>Book a Service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               <Link href="/refurbished-laptops" className={cx(btn.base, btn.outline, "px-7 py-3.5")}>Explore Refurbished Laptops</Link>
@@ -121,6 +126,26 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* STATS */}
+      <section aria-label="Quantum Systems at a glance" className="border-b border-line bg-white">
+        <dl className="container-x grid grid-cols-2 divide-line py-10 lg:grid-cols-4 lg:divide-x">
+          {[
+            [`${business.expertiseYears}+ years`, "Hands-on repair expertise"],
+            ["Since 2023", `Established ${business.foundedDisplay}`],
+            ["2 branches", "Pattabiram & Ashok Nagar"],
+            ["24/7", "Online enquiries on WhatsApp"],
+          ].map(([v, l]) => (
+            <div key={l} className="px-4 py-3 text-center lg:px-8">
+              <dt className="sr-only">{l}</dt>
+              <dd>
+                <span className="text-gradient block text-3xl font-extrabold tracking-tight sm:text-4xl">{v}</span>
+                <span className="mt-1 block text-sm font-medium text-muted">{l}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* SERVICES: bento */}
       <section className="section">
         <div className="container-x">
@@ -172,7 +197,7 @@ export default function HomePage() {
       <section className="section bg-soft">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <SectionHeading eyebrow="Why Quantum Systems" title="Honest diagnosis. Repairs done properly." text="We find the actual fault, explain it in plain language and agree the estimate with you before we touch the device." />
+            <SectionHeading eyebrow="Why Quantum Systems" title={`Why customers choose us as their ${business.claim} laptop service centre`} text={`Established in ${business.foundedDisplay}, with ${business.expertiseYears} years of hands-on expertise. We find the real fault, explain it in plain language and agree the estimate with you before we touch the device.`} />
             <div className="ring-gradient mt-8 overflow-hidden rounded-3xl bg-white p-2 shadow-[var(--shadow-lift)]">
               <Image src="/images/services/chip-level-repair.webp" alt="Chip-level motherboard repair" width={626} height={417} sizes="(min-width:1024px) 40vw, 100vw" className="h-auto w-full rounded-[1.25rem]" />
             </div>
@@ -285,13 +310,13 @@ export default function HomePage() {
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
             eyebrow="Areas we serve"
-            title="Laptop service for Pattabiram and nearby areas"
-            text="Our Pattabiram branch on CTH Road is the nearest Quantum Systems shop for customers in Hindu College, Nemilichery, Thiruninravur and Avadi. These are service areas, not separate branches. For central Chennai, visit our Ashok Nagar head office."
+            title="Two real branches, and the neighbourhoods around them"
+            text="Our Pattabiram branch on CTH Road serves Avadi, Hindu College, Nemilichery, Thiruninravur, Veppampattu and Thirumullaivoyal. Our Ashok Nagar head office serves K.K. Nagar, West Mambalam, Vadapalani and T. Nagar. Each area page tells you exactly which shop to visit."
           />
           <ul className="grid gap-3 sm:grid-cols-2">
             {publishedBranches.map((b) => (
               <li key={b.slug}>
-                <Link href={`/locations/${b.slug}`} className="card flex items-center justify-between gap-3 border-brand-100 p-4 font-semibold hover:border-brand">
+                <Link href={`/locations/${b.slug}`} className="card card-hover flex items-center justify-between gap-3 border-brand-100 p-4 font-semibold hover:border-brand-100">
                   <span><span className="block text-xs font-semibold uppercase tracking-wider text-leaf-700">Branch</span>{b.shortName}</span>
                   <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
                 </Link>
@@ -299,7 +324,7 @@ export default function HomePage() {
             ))}
             {serviceAreas.map((a) => (
               <li key={a.slug}>
-                <Link href={`/service-areas/${a.slug}`} className="card flex items-center justify-between gap-3 p-4 font-semibold hover:border-brand">
+                <Link href={`/service-areas/${a.slug}`} className="card card-hover flex items-center justify-between gap-3 p-4 font-semibold hover:border-brand-100">
                   <span><span className="block text-xs font-semibold uppercase tracking-wider text-muted">Service area</span>{a.name}</span>
                   <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
                 </Link>

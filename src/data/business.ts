@@ -30,6 +30,15 @@ export const business = {
   oldWebsite: "https://www.quantumsystems.tech/",
   reviewsUrl: "https://www.google.com/search?q=Quantum+systems+Ashok+Nagar+Reviews",
   brandsSold: ["HP", "Dell", "Lenovo", "Acer", "ASUS", "Apple"],
+  /** Confirmed by the client 8-Dec-2026. */
+  founded: "2023-01-26",
+  foundedDisplay: "January 2023",
+  expertiseYears: 7,
+  /**
+   * Marketing claim requested by the client (8-Dec-2026). Change or remove it here in one place.
+   * ASCI expects "No.1 / best" claims to be substantiated; keep it out of structured data.
+   */
+  claim: "No.1",
   developer: { name: "Speedolive", url: "https://speedolive.in" },
 } as const;
 

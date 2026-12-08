@@ -1,5 +1,5 @@
 /**
- * Service areas: localities we serve from a nearby branch. These are NOT physical shops,
+ * Service areas: neighbourhoods around our two real branches (Pattabiram, Ashok Nagar). These are NOT physical shops,
  * and every page must say which branch is nearest. Each needs genuinely local content;
  * don't clone a page and swap the name.
  */
@@ -105,6 +105,144 @@ export const serviceAreas: ServiceArea[] = [
     faqs: [
       { q: "Which branch should Thiruninravur customers visit?", a: "Pattabiram, at No. 478, CTH Road, Chennai 600072. Call or WhatsApp before you travel." },
       { q: "What should I bring?", a: "The laptop and its charger. If you need data kept or recovered, tell us in advance, and remove any passwords you're comfortable removing, or be ready to share them with the technician." },
+    ],
+  },
+  {
+    slug: "kk-nagar",
+    name: "K.K. Nagar",
+    branch: "ashok-nagar",
+    title: "Laptop Service Centre near K.K. Nagar",
+    description:
+      "Expert laptop and desktop repair for K.K. Nagar, just next door at our Ashok Nagar head office: chip-level repair, screens, batteries, data recovery and refurbished laptops.",
+    paragraphs: [
+      "K.K. Nagar sits right beside Ashok Nagar, and it's a busy mix of homes, schools, colleges and small offices. Laptops here work hard: online classes, office work, accounts and billing. When one fails, it needs to be fixed quickly.",
+      "Our Ashok Nagar head office (No. 83/2, 1st Floor, 53rd Street, 7th Avenue) is only a short ride from anywhere in K.K. Nagar, and it's the nearest Quantum Systems shop for K.K. Nagar customers. We don't have a separate shop in K.K. Nagar itself.",
+      "Our technicians handle everything from a broken screen or dead battery to chip-level motherboard repair, liquid damage and data recovery, for every major brand. Students and families also come to us for budget refurbished laptops and SSD upgrades that make older laptops fast again.",
+    ],
+    commonNeeds: [
+      "Student laptops: SSD upgrades, battery and keyboard replacement",
+      "Office laptops and desktops: Windows, virus removal, MS Office",
+      "Dead laptops: chip-level motherboard diagnosis",
+      "Refurbished laptops on a budget",
+    ],
+    faqs: [
+      { q: "Which Quantum Systems shop is closest to K.K. Nagar?", a: "Our Ashok Nagar head office at No. 83/2, 1st Floor, 53rd Street, 7th Avenue, Ashok Nagar, Chennai 600083, right next to K.K. Nagar." },
+      { q: "Can I send my laptop details before coming from K.K. Nagar?", a: "Yes. Send the model and a photo of the problem on WhatsApp (open 24/7 for messages) and we'll reply with guidance during working hours." },
+    ],
+  },
+  {
+    slug: "west-mambalam",
+    name: "West Mambalam",
+    branch: "ashok-nagar",
+    title: "Laptop Service Centre near West Mambalam",
+    description:
+      "Laptop and computer repair for West Mambalam at our nearby Ashok Nagar head office: expert chip-level service, screen and battery replacement, upgrades and refurbished laptops.",
+    paragraphs: [
+      "West Mambalam is one of Chennai's most densely packed residential neighbourhoods, with narrow streets, family homes and plenty of home offices. Many households share one or two laptops for work and school, so a breakdown affects the whole family.",
+      "Quantum Systems' Ashok Nagar head office is a few minutes from West Mambalam, so you don't need to fight T. Nagar traffic to get your laptop looked at. We don't have a separate shop in West Mambalam; Ashok Nagar is the nearest branch.",
+      "We repair all major laptop brands and desktops: displays, keyboards, hinges, charging problems, overheating and chip-level motherboard faults. We also recover data, install Windows and software, and sell refurbished and new laptops.",
+    ],
+    commonNeeds: [
+      "Home-office laptops that have become slow or noisy",
+      "Screen, hinge and keyboard damage",
+      "Data recovery from failing hard disks",
+      "Upgrading a family laptop with SSD and RAM",
+    ],
+    faqs: [
+      { q: "Is there a Quantum Systems shop in West Mambalam?", a: "No. The nearest branch is our Ashok Nagar head office, a few minutes away at No. 83/2, 1st Floor, 53rd Street, 7th Avenue." },
+      { q: "Do you repair desktops as well?", a: "Yes. We repair all types of desktops: no power or no display, SMPS and motherboard faults, upgrades, cleaning and Windows problems." },
+    ],
+  },
+  {
+    slug: "vadapalani",
+    name: "Vadapalani",
+    branch: "ashok-nagar",
+    title: "Laptop Service Centre near Vadapalani",
+    description:
+      "Laptop repair for Vadapalani customers at our Ashok Nagar head office, one Metro stop away: chip-level repair, screen, battery, keyboard, data recovery and refurbished laptops.",
+    paragraphs: [
+      "Vadapalani is a busy commercial and residential hub around the 100 Feet Road junction, home to offices, studios, students and families. Creative work and media editing push laptops hard, and heat and dust take their toll.",
+      "Our Ashok Nagar head office is the next stop on the Chennai Metro Green Line (Vadapalani → Ashok Nagar), or a short drive along 100 Feet Road. Quantum Systems doesn't have a separate shop in Vadapalani; Ashok Nagar is the nearest branch.",
+      "We fix overheating and fan problems, failing batteries, broken screens and dead motherboards at chip level, for Windows laptops and MacBooks alike. If your machine is too slow, an SSD and RAM upgrade or a clean Windows install often brings it back to speed.",
+    ],
+    commonNeeds: [
+      "Overheating and fan noise in laptops used for editing and design",
+      "MacBook battery, display and logic-board problems",
+      "SSD and RAM upgrades for heavier software",
+      "Refurbished business and gaming laptops",
+    ],
+    faqs: [
+      { q: "How do I reach Quantum Systems from Vadapalani?", a: "Take the Metro Green Line one stop to Ashok Nagar, or drive along 100 Feet Road. Our head office is at No. 83/2, 1st Floor, 53rd Street, 7th Avenue, Ashok Nagar." },
+      { q: "Do you service MacBooks?", a: "Yes. We are an independent MacBook service (not Apple-authorised), handling batteries, displays, keyboards, logic-board diagnosis and macOS." },
+    ],
+  },
+  {
+    slug: "t-nagar",
+    name: "T. Nagar",
+    branch: "ashok-nagar",
+    title: "Laptop Service Centre near T. Nagar",
+    description:
+      "Skip the T. Nagar crowds: expert laptop and desktop repair, chip-level service and refurbished laptops at our nearby Ashok Nagar head office. Call or WhatsApp Quantum Systems.",
+    paragraphs: [
+      "T. Nagar is Chennai's busiest shopping district, full of shops, offices and traders who run their business on laptops and desktops for billing, accounts and inventory. When a system goes down, it costs sales.",
+      "Quantum Systems' Ashok Nagar head office is a short drive west of T. Nagar, away from the main shopping-street traffic. We don't have a shop in T. Nagar itself; Ashok Nagar is the nearest branch.",
+      "We repair laptops and desktops of every major brand, recover data, remove viruses, reinstall Windows and set up MS Office. We also handle chip-level motherboard work that many shops send elsewhere. Shop owners can also ask about refurbished business laptops and desktops.",
+    ],
+    commonNeeds: [
+      "Billing and accounts desktops that won't start",
+      "Virus removal and Windows reinstallation",
+      "Data recovery from business systems",
+      "Refurbished business laptops and desktops",
+    ],
+    faqs: [
+      { q: "Which branch should T. Nagar customers visit?", a: "Our Ashok Nagar head office: No. 83/2, 1st Floor, 53rd Street, 7th Avenue, Ashok Nagar, Chennai 600083." },
+      { q: "Can my shop's desktop be repaired quickly?", a: "Message us on WhatsApp with the problem and system details. We'll advise what to bring, diagnose it on arrival and give you an estimate before starting." },
+    ],
+  },
+  {
+    slug: "veppampattu",
+    name: "Veppampattu",
+    branch: "pattabiram",
+    title: "Laptop Service Centre near Veppampattu",
+    description:
+      "Laptop and desktop repair for Veppampattu customers at our Pattabiram branch on CTH Road: chip-level repair, battery, screen, upgrades and refurbished laptops.",
+    paragraphs: [
+      "Veppampattu lies further west along the suburban rail line, just past Thiruninravur, with growing residential layouts and many families who commute into the city. Specialist laptop repair usually means travelling east.",
+      "Our Pattabiram branch at No. 478, CTH Road is the nearest Quantum Systems shop, a straight run along the same rail line and road (Veppampattu → Thiruninravur → Nemilichery → Pattabiram). There is no Quantum Systems shop in Veppampattu itself.",
+      "Send us the problem on WhatsApp first and we'll tell you what to bring, so one trip is enough. We handle battery and charging faults, screens, keyboards, hinges, overheating, water damage, data recovery and chip-level motherboard repair for every brand.",
+    ],
+    commonNeeds: [
+      "WhatsApp guidance first, to save a trip",
+      "Charging and battery problems",
+      "Slow laptops: SSD upgrade and Windows reinstall",
+      "Budget refurbished laptops",
+    ],
+    faqs: [
+      { q: "Which branch is nearest to Veppampattu?", a: "Pattabiram: No. 478, CTH Road, Pattabiram, Chennai 600072." },
+      { q: "Can I send enquiries outside shop hours?", a: "Yes. WhatsApp and the website form accept enquiries 24/7, and we reply during working hours (Mon–Sat 10:30 AM–8:00 PM)." },
+    ],
+  },
+  {
+    slug: "thirumullaivoyal",
+    name: "Thirumullaivoyal",
+    branch: "pattabiram",
+    title: "Laptop Service Centre near Thirumullaivoyal",
+    description:
+      "Expert laptop and computer repair for Thirumullaivoyal at our Pattabiram branch on CTH Road: chip-level service, screens, batteries, data recovery and refurbished laptops.",
+    paragraphs: [
+      "Thirumullaivoyal sits between Ambattur and Avadi, close to the Ambattur industrial belt, and is home to many working families and small businesses that depend on their laptops and desktops.",
+      "Quantum Systems' Pattabiram branch at No. 478, CTH Road is a short trip west along CTH Road or the suburban line (Thirumullaivoyal → Avadi → Hindu College → Pattabiram). We don't have a shop in Thirumullaivoyal.",
+      "We repair laptops and desktops of every major brand, from screen, keyboard and battery replacement to chip-level motherboard repair, liquid-damage recovery and data recovery. We also sell refurbished laptops for home and office.",
+    ],
+    commonNeeds: [
+      "Office desktops and laptops for small businesses",
+      "Chip-level repair for laptops that won't power on",
+      "Screen and keyboard replacement",
+      "Refurbished laptops for home and office",
+    ],
+    faqs: [
+      { q: "How far is your shop from Thirumullaivoyal?", a: "Our nearest branch is in Pattabiram, No. 478, CTH Road, a short trip west via Avadi along CTH Road or the suburban line." },
+      { q: "Do you repair all laptop brands?", a: "Yes. We repair Dell, HP, Lenovo, Acer, ASUS, Apple MacBook and other brands, plus all types of desktops." },
     ],
   },
 ];

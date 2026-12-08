@@ -30,11 +30,11 @@ export default async function ContactPage({ searchParams }: Props) {
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div className="space-y-4">
-            <ContactLink kind="call" href={telLink()} label="Call (contact page)" className="card flex items-center gap-4 p-5 hover:border-brand">
+            <ContactLink kind="call" href={telLink()} label="Call (contact page)" className="card card-hover flex items-center gap-4 p-5 hover:border-brand-100">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><Phone className="h-5 w-5" aria-hidden /></span>
               <span><span className="block text-sm text-muted">Call us</span><span className="text-lg font-bold">{business.phones.primary.display}</span></span>
             </ContactLink>
-            <ContactLink kind="call" href={telLink(business.phones.secondary.tel)} label="Call secondary (contact page)" className="card flex items-center gap-4 p-5 hover:border-brand">
+            <ContactLink kind="call" href={telLink(business.phones.secondary.tel)} label="Call secondary (contact page)" className="card card-hover flex items-center gap-4 p-5 hover:border-brand-100">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><Phone className="h-5 w-5" aria-hidden /></span>
               <span><span className="block text-sm text-muted">Alternate number</span><span className="text-lg font-bold">{business.phones.secondary.display}</span></span>
             </ContactLink>
@@ -42,13 +42,13 @@ export default async function ContactPage({ searchParams }: Props) {
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#e8f8ee] text-whatsapp-700"><WhatsAppIcon className="h-5 w-5" /></span>
               <span><span className="block text-sm text-muted">WhatsApp</span><span className="text-lg font-bold">Chat with us</span></span>
             </ContactLink>
-            <a href={`mailto:${business.email}`} className="card flex items-center gap-4 p-5 hover:border-brand">
+            <a href={`mailto:${business.email}`} className="card card-hover flex items-center gap-4 p-5 hover:border-brand-100">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><Mail className="h-5 w-5" aria-hidden /></span>
               <span className="min-w-0"><span className="block text-sm text-muted">Email</span><span className="block break-all font-bold">{business.email}</span><span className="block break-all text-sm text-muted">also {business.emailAlt}</span></span>
             </a>
             <div className="card flex items-center gap-4 p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-leaf-50 text-leaf-700"><Clock className="h-5 w-5" aria-hidden /></span>
-              <span><span className="block text-sm text-muted">Working hours</span><span className="font-bold">{business.hours.summary}</span></span>
+              <span><span className="block text-sm text-muted">Working hours</span><span className="font-bold">{business.hours.summary}</span><span className="block text-sm text-muted">WhatsApp &amp; online enquiries 24/7</span></span>
             </div>
           </div>
           <div className="card p-6 sm:p-8">
