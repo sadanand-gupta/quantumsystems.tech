@@ -32,7 +32,7 @@ export function Header() {
       </a>
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href="/" className="shrink-0" aria-label={`${business.name} home`}>
-          <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} priority className="h-11 w-auto lg:h-12" />
+          <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} priority sizes="160px" className="h-11 w-auto lg:h-12" />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

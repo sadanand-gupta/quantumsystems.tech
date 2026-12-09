@@ -27,7 +27,9 @@ export function ContactLink({
     <a
       href={href}
       className={className}
-      aria-label={label}
+      // `label` is the analytics tag only. The link text is the accessible name
+      // (an aria-label that differs from the visible text fails WCAG 2.5.3).
+      data-track={label}
       onClick={() => track(EVENT[kind], { location: label })}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >

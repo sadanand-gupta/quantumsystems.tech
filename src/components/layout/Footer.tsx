@@ -48,7 +48,7 @@ export function Footer() {
         <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
           <div>
             <Link href="/" aria-label={`${business.name} home`} className="inline-block rounded-xl bg-white px-3 py-2">
-              <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} className="h-9 w-auto sm:h-10" />
+              <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} sizes="134px" className="h-9 w-auto sm:h-10" />
             </Link>
             <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed">
               Expert laptop &amp; computer service centre in Chennai, established {business.foundedDisplay} with {business.expertiseYears} years of expertise: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
@@ -83,7 +83,7 @@ export function Footer() {
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-leaf"><MapPin className="h-5 w-5" aria-hidden /></span>
               <div className="min-w-0">
                 <Link href={`/locations/${b.slug}`} className="font-semibold text-white hover:text-brand">
-                  {b.shortName} <span className="text-xs font-medium uppercase tracking-wider text-white/45">· {b.role}</span>
+                  {b.shortName} <span className="text-xs font-medium uppercase tracking-wider text-white/60">· {b.role}</span>
                 </Link>
                 <address className="mt-1 text-sm not-italic leading-relaxed text-white/60">{fullAddress(b)}</address>
                 <ContactLink kind="directions" href={b.directionsUrl} label={`Directions ${b.shortName} (footer)`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-white">

@@ -117,7 +117,7 @@ export default function HomePage() {
           <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 lg:gap-x-14">
             {brands.map((b) => (
               <li key={b.slug}>
-                <Link href={`/brands/${b.slug}`} className="text-xl font-extrabold tracking-tight text-slate-ink/35 transition-colors hover:text-brand-700 sm:text-2xl">
+                <Link href={`/brands/${b.slug}`} className="text-xl font-extrabold tracking-tight text-slate-ink/60 transition-colors hover:text-brand-700 sm:text-2xl">
                   {b.slug === "macbook-repair" ? "MacBook" : b.name}
                 </Link>
               </li>
