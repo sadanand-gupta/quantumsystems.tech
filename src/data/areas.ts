@@ -59,6 +59,9 @@ export const serviceAreas: ServiceArea[] = [
     faqs: [
       { q: "Which Quantum Systems branch is nearest to Hindu College?", a: "Pattabiram: No. 478, CTH Road, Pattabiram, Chennai 600072." },
       { q: "Can you recover my project files from a laptop that won't start?", a: "Data recovery is one of our services. Whether the files can be recovered depends on the drive's condition, and we will tell you after inspecting it. Don't keep trying to power on a drive that is clicking or failing." },
+      { q: "Where can I get a laptop screen replaced near Hindu College?", a: "At our Pattabiram branch, No. 478, CTH Road, one stop from Hindu College. We replace cracked, flickering, lined or blank laptop screens for major brands. Send your laptop model on WhatsApp so we can check the right display is available." },
+      { q: "Is there a chip-level laptop service centre near Hindu College?", a: "Yes. Chip-level motherboard repair is a core service at our Pattabiram branch on CTH Road. A laptop that won't turn on can often be fixed at component level instead of replacing the whole board." },
+      { q: "Can I get an SSD upgrade for a slow laptop near Hindu College?", a: "Yes. An SSD and, where it helps, a RAM upgrade is the most common fix for slow student laptops. We check what your model supports and can move your files and Windows across to the new drive." },
     ],
   },
   {
@@ -82,6 +85,9 @@ export const serviceAreas: ServiceArea[] = [
     faqs: [
       { q: "Do you have a shop in Nemilichery?", a: "No. The nearest Quantum Systems branch is in Pattabiram at No. 478, CTH Road." },
       { q: "Is it worth repairing an old laptop?", a: "It depends on the fault and the laptop's age. After diagnosis we'll explain the repair estimate so you can compare it with buying a refurbished or new laptop." },
+      { q: "Where is the nearest computer service centre to Nemilichery?", a: "Our Pattabiram branch at No. 478, CTH Road, a short ride east along CTH Road. We repair laptops and desktops for homes, shops and small offices in Nemilichery." },
+      { q: "I spilled water or tea on my laptop in Nemilichery. What should I do?", a: "Switch it off, unplug the charger, don't try to turn it on or dry it with a hair dryer, and bring it to our Pattabiram branch as soon as you can. Liquid-damage repair works best when the laptop is cleaned before corrosion sets in." },
+      { q: "Where can I get a laptop keyboard replaced near Nemilichery?", a: "At Quantum Systems, Pattabiram. We replace keyboards with dead or sticky keys, keyboards damaged by spills, and worn-out keyboards, and we repair touchpads." },
     ],
   },
   {
@@ -105,6 +111,9 @@ export const serviceAreas: ServiceArea[] = [
     faqs: [
       { q: "Which branch should Thiruninravur customers visit?", a: "Pattabiram, at No. 478, CTH Road, Chennai 600072. Call or WhatsApp before you travel." },
       { q: "What should I bring?", a: "The laptop and its charger. If you need data kept or recovered, tell us in advance, and remove any passwords you're comfortable removing, or be ready to share them with the technician." },
+      { q: "Is there a laptop service centre near Thiruninravur?", a: "Our nearest shop to Thiruninravur is Quantum Systems, No. 478, CTH Road, Pattabiram, on the same road and rail line. We repair all laptop brands and desktops there, including chip-level motherboard work." },
+      { q: "Where can I get Windows installed or a virus removed near Thiruninravur?", a: "At our Pattabiram branch. We install Windows and MS Office, remove viruses and pop-ups, and fix slow or crashing laptops. Back up your files first if you can, or tell us which data must be kept." },
+      { q: "Who repairs desktop computers near Thiruninravur?", a: "Quantum Systems repairs home and office desktops at our Pattabiram branch on CTH Road: no power, no display, slow PCs, power-supply and motherboard faults, and upgrades." },
     ],
   },
   {

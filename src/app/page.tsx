@@ -48,10 +48,10 @@ export default function HomePage() {
               <ArrowRight className="h-3.5 w-3.5 text-brand-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <h1 className="mt-6 text-[2.4rem] leading-[1.05] tracking-[-0.025em] sm:text-[3.4rem] lg:text-[4rem]">
-              Expert laptop &amp; computer service centre in <span className="text-gradient">Chennai</span>
+              Expert laptop &amp; computer service centre in <span className="text-gradient">Pattabiram &amp; Ashok Nagar</span>, Chennai
             </h1>
             <p className="lead mt-6 max-w-xl">
-              Expert repairs, chip-level motherboard service, upgrades, refurbished laptops and IT support for HP, Dell, Lenovo, Acer, ASUS and Apple, with an honest diagnosis before any work starts.
+              Expert repairs, chip-level motherboard service, upgrades, refurbished laptops and IT support for HP, Dell, Lenovo, Acer, ASUS and Apple, at our shops on CTH Road, Pattabiram (close to Hindu College, Nemilichery and Thiruninravur) and in Ashok Nagar, with an honest diagnosis before any work starts.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-ink">
               {[`${business.expertiseYears} years of expertise`, "Expert chip-level technicians", "Multi-brand laptop specialists", "24/7 online enquiries"].map((t) => (

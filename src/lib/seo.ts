@@ -126,6 +126,29 @@ export function branchLd(b: Branch) {
   };
 }
 
+/**
+ * Service area page: laptop and computer repair offered TO an area BY its nearest branch.
+ * The area goes in areaServed only, never in an address: there is no shop there.
+ */
+export function areaServiceLd(areaName: string, areaSlug: string, branch: Branch) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/service-areas/${areaSlug}#service`,
+    name: `Laptop and computer repair for ${areaName}`,
+    serviceType: "Laptop repair",
+    url: absoluteUrl(`/service-areas/${areaSlug}`),
+    provider: { "@id": branchId(branch) },
+    areaServed: { "@type": "Place", name: `${areaName}, Chennai, Tamil Nadu` },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceLocation: { "@id": branchId(branch) },
+      servicePhone: branch.phone.tel,
+      serviceUrl: absoluteUrl(`/service-areas/${areaSlug}`),
+    },
+  };
+}
+
 export function serviceLd(s: Service) {
   return {
     "@context": "https://schema.org",

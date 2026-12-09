@@ -71,6 +71,8 @@ export const branches: Branch[] = [
         q: "Do you also sell laptops at Ashok Nagar?",
         a: "Yes. We sell new laptops and desktops and refurbished laptops. Stock changes often, so message us with your budget and requirement to check what is available.",
       },
+      { q: "Is there a chip-level laptop repair shop in Ashok Nagar?", a: "Yes. Our Ashok Nagar head office, No. 83/2, 1st Floor, 53rd Street, 7th Avenue, does chip-level motherboard repair for all major laptop brands, along with screen, keyboard, battery and charging repairs." },
+      { q: "Do you repair MacBooks in Ashok Nagar?", a: "Yes, as an independent service (we are not Apple Authorised). We diagnose and repair MacBook Air and MacBook Pro screens, batteries, keyboards and boards, and help with macOS problems." },
     ],
   },
   {
@@ -108,6 +110,9 @@ export const branches: Branch[] = [
         q: "Can Pattabiram handle motherboard (chip-level) repairs?",
         a: "Chip-level repair is one of our core services. Share your laptop model and the problem on WhatsApp or by phone, and we will tell you how to get the laptop inspected and what the next steps are.",
       },
+      { q: "Is there a laptop service centre in Pattabiram?", a: "Yes. Quantum Systems is a laptop and computer service centre at No. 478, CTH Road, Pattabiram, Chennai 600072, open Monday to Saturday, 10:30 AM to 8:00 PM." },
+      { q: "Do you sell second-hand and refurbished laptops in Pattabiram?", a: "Yes. We sell refurbished, second-hand and new laptops at Pattabiram. Stock changes often, so message us your budget and what you need it for, and we'll tell you what's available." },
+      { q: "Is Quantum Systems Pattabiram an authorised Dell, HP or Lenovo service center?", a: "No. We're an independent repair shop. We repair Dell, HP, Lenovo, Acer, ASUS and Apple laptops, usually after the warranty has ended. For warranty claims, go to the brand." },
     ],
   },
 ];

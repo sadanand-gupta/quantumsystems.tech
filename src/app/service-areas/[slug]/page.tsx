@@ -6,7 +6,7 @@ import { business } from "@/data/business";
 import { getBranch } from "@/data/locations";
 import { services } from "@/data/services";
 import { brands } from "@/data/brands";
-import { faqLd, pageMetadata } from "@/lib/seo";
+import { areaServiceLd, faqLd, pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
 import { FaqList, JsonLd, PageHeader, SectionHeading } from "@/components/ui/primitives";
 import { btn, cx } from "@/components/ui/styles";
@@ -109,7 +109,7 @@ export default async function AreaPage({ params }: Props) {
       </section>
 
       <CtaBand message={msg} />
-      <JsonLd data={faqLd(faqs)} />
+      <JsonLd data={[areaServiceLd(a.name, a.slug, branch), faqLd(faqs)]} />
     </>
   );
 }
