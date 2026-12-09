@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/home/blocks";
 export const metadata = pageMetadata({
   title: "Laptop & Projector Rental in Chennai",
   description:
-    "Rent laptops, desktops, MacBooks and iMacs, network switches, servers and HD projectors in Chennai for offices, training, events and classrooms. Enquire with Quantum Systems.",
+    "Rent laptops, desktops, MacBooks, iMacs, network switches, servers and HD projectors in Chennai for offices, training and events. Enquire with Quantum Systems.",
   path: "/rentals",
   image: "/images/services/laptop-rental.webp",
 });

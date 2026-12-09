@@ -9,7 +9,7 @@ import { BranchesStrip, CtaBand } from "@/components/home/blocks";
 export const metadata = pageMetadata({
   title: "About Us: Laptop Sales & Service, Chennai",
   description:
-    "Quantum Systems is a Chennai laptop and computer sales and service business with shops in Ashok Nagar and Pattabiram: chip-level repair, refurbished laptops, software and IT rentals.",
+    "Quantum Systems: Chennai laptop and computer sales and service with shops in Ashok Nagar and Pattabiram. Chip-level repair, refurbished laptops and IT rentals.",
   path: "/about",
 });
 

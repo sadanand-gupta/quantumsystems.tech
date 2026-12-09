@@ -8,7 +8,7 @@ import { brands } from "@/data/brands";
 import { generalFaqs, processSteps, strengths, testimonials } from "@/data/content";
 import { refurbishedTypes, products } from "@/data/products";
 import { serviceAreas } from "@/data/areas";
-import { pageMetadata, faqLd } from "@/lib/seo";
+import { pageMetadata, faqLd, branchLd } from "@/lib/seo";
 import { telLink, whatsappLink } from "@/lib/whatsapp";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -20,7 +20,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 export const metadata = pageMetadata({
   title: "Laptop Service Centre Pattabiram & Ashok Nagar | Quantum Systems",
   description:
-    "Best laptop service centre in Pattabiram & Ashok Nagar, Chennai: expert chip-level technicians, 7 years of expertise, all brands, refurbished laptops. WhatsApp us 24/7.",
+    "Best laptop service centre in Pattabiram & Ashok Nagar, Chennai: expert chip-level technicians, 7 years of expertise, all brands. WhatsApp us 24/7.",
   path: "/",
   absoluteTitle: true,
 });
@@ -342,6 +342,9 @@ export default function HomePage() {
         </div>
         <JsonLd data={faqLd(generalFaqs.slice(2, 10))} />
       </section>
+
+      {/* Both shops, so the home page carries full local-business details (same @id as the branch pages). */}
+      <JsonLd data={publishedBranches.map(branchLd)} />
 
       <CtaBand />
     </>

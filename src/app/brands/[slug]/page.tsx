@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
   if (!b) return {};
   return pageMetadata({
     title: `${word(b.name)} Repair & Service in Chennai`,
-    description: `${word(b.name)} repair in Chennai (${b.lines.slice(0, 3).join(", ")}): screen, battery, keyboard, motherboard and software. Independent service at Pattabiram & Ashok Nagar.`,
+    description: `${word(b.name)} repair in Chennai (${b.lines.slice(0, 3).join(", ")}): screen, battery, keyboard and motherboard. Independent service at Pattabiram & Ashok Nagar.`,
     path: `/brands/${b.slug}`,
   });
 }

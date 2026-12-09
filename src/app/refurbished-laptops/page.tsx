@@ -14,7 +14,7 @@ import { Catalog } from "@/components/products/Catalog";
 export const metadata = pageMetadata({
   title: "Second-Hand & Refurbished Laptops in Chennai",
   description:
-    "Second-hand, refurbished and new laptops in Chennai from HP, Dell, Lenovo, Acer, ASUS and Apple. Business, student and gaming laptops at Pattabiram & Ashok Nagar.",
+    "Second-hand, refurbished and new laptops in Chennai: HP, Dell, Lenovo, Acer, ASUS and Apple. Business, student and gaming laptops at Pattabiram & Ashok Nagar.",
   path: "/refurbished-laptops",
   image: "/images/services/refurbished-laptops.webp",
 });

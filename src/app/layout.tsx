@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileContactBar, WhatsAppFloat } from "@/components/layout/ContactBars";
 import { Analytics } from "@/components/layout/Analytics";
 import { JsonLd } from "@/components/ui/primitives";
-import { organizationLd } from "@/lib/seo";
+import { organizationLd, websiteLd } from "@/lib/seo";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFloat />
         <MobileContactBar />
-        <JsonLd data={organizationLd()} />
+        <JsonLd data={[websiteLd(), organizationLd()]} />
         <Analytics />
       </body>
     </html>

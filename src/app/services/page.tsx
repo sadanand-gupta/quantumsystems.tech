@@ -10,7 +10,7 @@ import { CtaBand, ImageCard } from "@/components/home/blocks";
 export const metadata = pageMetadata({
   title: "Laptop & Computer Services in Chennai",
   description:
-    "All Quantum Systems services: laptop and desktop repair, chip-level motherboard repair, screen and keyboard replacement, SSD/RAM upgrades, data recovery, Mac and printer repair, software and rentals.",
+    "Laptop and desktop repair in Chennai: chip-level motherboard work, screens, keyboards, SSD/RAM upgrades, data recovery, Mac, printers, software and rentals.",
   path: "/services",
 });
 

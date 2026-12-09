@@ -25,12 +25,12 @@ const META: Record<string, { title: string; description: string }> = {
   "ashok-nagar": {
     title: "Laptop Service Centre in Ashok Nagar, Chennai",
     description:
-      "Best laptop service centre in Ashok Nagar, Chennai: Quantum Systems head office, 53rd Street, 7th Avenue. Expert chip-level technicians, 7 years of expertise, all brands.",
+      "Best laptop service centre in Ashok Nagar, Chennai: Quantum Systems head office, 53rd Street, 7th Avenue. Expert chip-level technicians, 7 years of expertise.",
   },
   pattabiram: {
     title: "Laptop Service Centre in Pattabiram",
     description:
-      "Best laptop service centre in Pattabiram: Quantum Systems, 478 CTH Road. Expert chip-level technicians, 7 years of expertise, all brands. Serving Avadi, Hindu College & nearby.",
+      "Best laptop service centre in Pattabiram: Quantum Systems, 478 CTH Road. Chip-level experts, 7 years of expertise. Serving Avadi, Hindu College & nearby.",
   },
 };
 

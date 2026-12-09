@@ -11,7 +11,7 @@ import { EnquiryForm } from "@/components/contact/EnquiryForm";
 export const metadata = pageMetadata({
   title: "Contact Us: Book a Laptop Repair",
   description:
-    "Call +91 98405 15740, WhatsApp, email or send an enquiry to Quantum Systems for laptop and computer repair, refurbished laptops and rentals. Branches in Ashok Nagar and Pattabiram.",
+    `Call ${business.phones.primary.display}, WhatsApp or email Quantum Systems for laptop and computer repair, refurbished laptops and rentals. Ashok Nagar & Pattabiram.`,
   path: "/contact",
 });
 

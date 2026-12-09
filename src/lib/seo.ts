@@ -55,6 +55,21 @@ const openingHours = () =>
     closes: h.closes,
   }));
 
+const gbpProfiles = () => publishedBranches.map((b) => b.gbpUrl).filter((u): u is string => !!u);
+
+/** WebSite node: tells Google the site name to show in results. */
+export function websiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: business.name,
+    url: SITE_URL,
+    inLanguage: "en-IN",
+    publisher: { "@id": orgId },
+  };
+}
+
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
@@ -67,7 +82,10 @@ export function organizationLd() {
     telephone: business.phones.primary.tel,
     description: business.description,
     foundingDate: business.founded,
-    sameAs: [business.oldWebsite],
+    // Only profiles of this site's business: the branches' Google Business Profiles
+    // (social / directory profiles can be added here once they exist). The old
+    // website is not listed: quantumsystems.store is the only site in use.
+    ...(gbpProfiles().length ? { sameAs: gbpProfiles() } : {}),
     contactPoint: [
       { "@type": "ContactPoint", telephone: business.phones.primary.tel, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta"] },
     ],

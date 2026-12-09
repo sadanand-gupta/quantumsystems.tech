@@ -31,7 +31,7 @@ export const services: Service[] = [
     imageAlt: "Technician repairing an open laptop",
     metaTitle: "Laptop Repair & Service in Chennai",
     metaDescription:
-      "Laptop repair and servicing in Chennai for HP, Dell, Lenovo, Acer, ASUS and Apple: screens, keyboards, charging, motherboards and software. Shops in Ashok Nagar and Pattabiram.",
+      "Laptop repair and servicing in Chennai for HP, Dell, Lenovo, Acer, ASUS and Apple: screens, keyboards, charging and motherboards. Ashok Nagar & Pattabiram.",
     summary: "Screen, keyboard, charging, overheating and software problems diagnosed and fixed.",
     intro: [
       "A laptop that won't boot, won't charge, overheats or has a broken screen holds up your work and studies. Quantum Systems repairs laptops of all major brands (HP, Dell, Lenovo, Acer, ASUS and Apple) at our Ashok Nagar and Pattabiram shops in Chennai.",
@@ -76,7 +76,7 @@ export const services: Service[] = [
     imageAlt: "Soldering a component on a laptop motherboard",
     metaTitle: "Chip-Level Motherboard Repair, Chennai",
     metaDescription:
-      "Chip-level laptop motherboard repair in Chennai: faulty ICs, power circuits and GPU problems diagnosed at component level. Quantum Systems, Ashok Nagar & Pattabiram.",
+      "Chip-level laptop motherboard repair in Chennai: faulty ICs, power circuits and GPU faults diagnosed at component level. Ashok Nagar & Pattabiram.",
     summary: "Component-level motherboard diagnosis and repair, often an alternative to replacing the whole board.",
     intro: [
       "When a laptop is dead, won't power on, or has display or GPU faults, the problem is often a single failed component on the motherboard. Chip-level repair finds and replaces that component instead of replacing the whole board.",
@@ -106,7 +106,7 @@ export const services: Service[] = [
     imageAlt: "Laptop with display being serviced",
     metaTitle: "Laptop Screen Replacement in Chennai",
     metaDescription:
-      "Cracked, flickering or black laptop screen? Quantum Systems replaces laptop displays for major brands in Chennai. Share your model on WhatsApp to check availability.",
+      "Cracked, flickering or black laptop screen? Quantum Systems replaces laptop displays for major brands in Chennai. WhatsApp your model to check availability.",
     summary: "Cracked, flickering, lined or blank laptop screens replaced.",
     intro: [
       "A cracked panel, vertical lines, flickering or a black screen with a working backlight are common laptop display faults. Many are fixed by replacing the display panel; some are caused by the display cable or the motherboard.",
@@ -175,7 +175,7 @@ export const services: Service[] = [
     imageAlt: "Storage drives and server equipment",
     metaTitle: "Laptop & Hard Disk Data Recovery Chennai",
     metaDescription:
-      "Recover files from laptops that won't boot, failed hard disks and SSDs. Quantum Systems offers data recovery in Chennai: Ashok Nagar & Pattabiram. Call or WhatsApp.",
+      "Recover files from laptops that won't boot and from failed hard disks and SSDs. Data recovery in Chennai at Ashok Nagar & Pattabiram. Call or WhatsApp.",
     summary: "Getting files back from laptops that won't boot and from failing drives.",
     intro: [
       "Photos, documents and work files are often worth more than the laptop. If a laptop won't start, or a hard disk or SSD has failed or been formatted by mistake, the data can often still be recovered.",
@@ -201,7 +201,7 @@ export const services: Service[] = [
     imageAlt: "Desktop computer being repaired",
     metaTitle: "Desktop Computer Repair & Service in Chennai",
     metaDescription:
-      "Desktop PC repair in Chennai: no power, no display, slow performance, motherboard and power-supply faults, upgrades and Windows support. Ashok Nagar & Pattabiram.",
+      "Desktop PC repair in Chennai: no power, no display, slow PCs, motherboard and power-supply faults, upgrades and Windows support. Ashok Nagar & Pattabiram.",
     summary: "Quick, reliable repair for home and office desktops.",
     intro: [
       "Office and home desktops tend to fail at the worst time. Quantum Systems repairs desktop PCs, from power-supply and motherboard faults to slow performance and Windows problems, and upgrades them so they keep running longer.",
@@ -221,7 +221,7 @@ export const services: Service[] = [
     imageAlt: "MacBook being repaired",
     metaTitle: "MacBook Repair & Mac Support, Chennai",
     metaDescription:
-      "MacBook and Mac repair, diagnostics and macOS support in Chennai at Quantum Systems, Ashok Nagar & Pattabiram. Independent service. Share your model on WhatsApp.",
+      "MacBook and Mac repair, diagnostics and macOS support in Chennai at Ashok Nagar & Pattabiram. Independent service. Share your model on WhatsApp.",
     summary: "MacBook and iMac hardware diagnosis, repair and macOS support.",
     intro: [
       "Quantum Systems repairs and services Apple MacBooks and Macs: hardware diagnosis, display and keyboard problems, battery and charging faults, logic-board issues and macOS support.",
@@ -289,7 +289,7 @@ export const services: Service[] = [
     imageAlt: "Laptop opened for battery and charging repair",
     metaTitle: "Laptop Battery Replacement & Charging Repair",
     metaDescription:
-      "Laptop not charging, battery draining fast or swollen? Quantum Systems diagnoses battery, charger, charging-port and power-circuit faults in Chennai: Pattabiram & Ashok Nagar.",
+      "Laptop not charging, battery draining fast or swollen? We fix batteries, chargers, charging ports and power circuits in Chennai: Pattabiram & Ashok Nagar.",
     summary: "Battery replacement, laptops that won't charge, loose charging ports and power faults.",
     intro: [
       "\"Plugged in, not charging\", a battery that drains in an hour, a laptop that works only on the charger, or a battery that has swollen and lifted the touchpad are all common problems. The cause can be the battery, the adapter, the charging port (DC jack or USB-C) or the charging circuit on the motherboard.",
@@ -323,7 +323,7 @@ export const services: Service[] = [
     imageAlt: "Laptop hinge and casing repair",
     metaTitle: "Laptop Hinge & Broken Body Repair",
     metaDescription:
-      "Broken laptop hinge, cracked panel or damaged casing? Quantum Systems repairs broken laptops (hinges, back panels, bezels and casings) in Chennai: Pattabiram & Ashok Nagar.",
+      "Broken laptop hinge, cracked panel or damaged casing? We repair hinges, back panels, bezels and casings in Chennai: Pattabiram & Ashok Nagar.",
     summary: "Broken hinges, cracked casings, loose screens and damaged laptop bodies.",
     intro: [
       "A stiff or broken hinge is one of the most common laptop problems. If you keep using it, it can crack the casing and damage the display cable, so a small repair becomes a screen replacement.",
@@ -345,7 +345,7 @@ export const services: Service[] = [
     imageAlt: "Laptop cooling fan and heatsink being cleaned",
     metaTitle: "Laptop Overheating Repair & Servicing",
     metaDescription:
-      "Laptop overheating, loud fan or shutting down? Get laptop servicing: internal cleaning, fan check and thermal paste. Quantum Systems, Chennai: Pattabiram & Ashok Nagar.",
+      "Laptop overheating, loud fan or shutting down? Laptop servicing with internal cleaning, fan check and thermal paste in Chennai: Pattabiram & Ashok Nagar.",
     summary: "Internal cleaning, fan repair and thermal servicing for hot, noisy or shutting-down laptops.",
     intro: [
       "In Chennai's heat and dust, laptop fans and heatsinks clog up. The laptop then gets hot, the fan gets loud, performance drops and it may shut down by itself. Regular servicing prevents the heat damage that can later kill the motherboard.",

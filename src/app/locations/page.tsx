@@ -9,7 +9,7 @@ import { BranchCard, CtaBand } from "@/components/home/blocks";
 export const metadata = pageMetadata({
   title: "Branches: Ashok Nagar & Pattabiram",
   description:
-    "Visit Quantum Systems for laptop and computer repair at our Ashok Nagar head office (53rd Street, 7th Avenue) or our Pattabiram branch (478, CTH Road), Chennai. Addresses, hours and directions.",
+    "Laptop and computer repair at our two Chennai branches: Ashok Nagar head office (53rd Street, 7th Avenue) and Pattabiram (478, CTH Road). Hours and directions.",
   path: "/locations",
 });
 

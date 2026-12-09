@@ -113,7 +113,7 @@ export const serviceAreas: ServiceArea[] = [
     branch: "ashok-nagar",
     title: "Laptop Service Centre near K.K. Nagar",
     description:
-      "Expert laptop and desktop repair for K.K. Nagar, just next door at our Ashok Nagar head office: chip-level repair, screens, batteries, data recovery and refurbished laptops.",
+      "Expert laptop and desktop repair for K.K. Nagar, next door at our Ashok Nagar head office: chip-level repair, screens, batteries and refurbished laptops.",
     paragraphs: [
       "K.K. Nagar sits right beside Ashok Nagar, and it's a busy mix of homes, schools, colleges and small offices. Laptops here work hard: online classes, office work, accounts and billing. When one fails, it needs to be fixed quickly.",
       "Our Ashok Nagar head office (No. 83/2, 1st Floor, 53rd Street, 7th Avenue) is only a short ride from anywhere in K.K. Nagar, and it's the nearest Quantum Systems shop for K.K. Nagar customers. We don't have a separate shop in K.K. Nagar itself.",
@@ -136,7 +136,7 @@ export const serviceAreas: ServiceArea[] = [
     branch: "ashok-nagar",
     title: "Laptop Service Centre near West Mambalam",
     description:
-      "Laptop and computer repair for West Mambalam at our nearby Ashok Nagar head office: expert chip-level service, screen and battery replacement, upgrades and refurbished laptops.",
+      "Laptop and computer repair for West Mambalam at our nearby Ashok Nagar head office: chip-level service, screen and battery replacement and refurbished laptops.",
     paragraphs: [
       "West Mambalam is one of Chennai's most densely packed residential neighbourhoods, with narrow streets, family homes and plenty of home offices. Many households share one or two laptops for work and school, so a breakdown affects the whole family.",
       "Quantum Systems' Ashok Nagar head office is a few minutes from West Mambalam, so you don't need to fight T. Nagar traffic to get your laptop looked at. We don't have a separate shop in West Mambalam; Ashok Nagar is the nearest branch.",
@@ -159,7 +159,7 @@ export const serviceAreas: ServiceArea[] = [
     branch: "ashok-nagar",
     title: "Laptop Service Centre near Vadapalani",
     description:
-      "Laptop repair for Vadapalani customers at our Ashok Nagar head office, one Metro stop away: chip-level repair, screen, battery, keyboard, data recovery and refurbished laptops.",
+      "Laptop repair for Vadapalani at our Ashok Nagar head office, one Metro stop away: chip-level repair, screen, battery, keyboard and refurbished laptops.",
     paragraphs: [
       "Vadapalani is a busy commercial and residential hub around the 100 Feet Road junction, home to offices, studios, students and families. Creative work and media editing push laptops hard, and heat and dust take their toll.",
       "Our Ashok Nagar head office is the next stop on the Chennai Metro Green Line (Vadapalani → Ashok Nagar), or a short drive along 100 Feet Road. Quantum Systems doesn't have a separate shop in Vadapalani; Ashok Nagar is the nearest branch.",
@@ -182,7 +182,7 @@ export const serviceAreas: ServiceArea[] = [
     branch: "ashok-nagar",
     title: "Laptop Service Centre near T. Nagar",
     description:
-      "Skip the T. Nagar crowds: expert laptop and desktop repair, chip-level service and refurbished laptops at our nearby Ashok Nagar head office. Call or WhatsApp Quantum Systems.",
+      "Skip the T. Nagar crowds: expert laptop and desktop repair, chip-level service and refurbished laptops at our nearby Ashok Nagar head office. Call or WhatsApp.",
     paragraphs: [
       "T. Nagar is Chennai's busiest shopping district, full of shops, offices and traders who run their business on laptops and desktops for billing, accounts and inventory. When a system goes down, it costs sales.",
       "Quantum Systems' Ashok Nagar head office is a short drive west of T. Nagar, away from the main shopping-street traffic. We don't have a shop in T. Nagar itself; Ashok Nagar is the nearest branch.",
@@ -228,7 +228,7 @@ export const serviceAreas: ServiceArea[] = [
     branch: "pattabiram",
     title: "Laptop Service Centre near Thirumullaivoyal",
     description:
-      "Expert laptop and computer repair for Thirumullaivoyal at our Pattabiram branch on CTH Road: chip-level service, screens, batteries, data recovery and refurbished laptops.",
+      "Laptop and computer repair for Thirumullaivoyal at our Pattabiram branch on CTH Road: chip-level service, screens, batteries and refurbished laptops.",
     paragraphs: [
       "Thirumullaivoyal sits between Ambattur and Avadi, close to the Ambattur industrial belt, and is home to many working families and small businesses that depend on their laptops and desktops.",
       "Quantum Systems' Pattabiram branch at No. 478, CTH Road is a short trip west along CTH Road or the suburban line (Thirumullaivoyal → Avadi → Hindu College → Pattabiram). We don't have a shop in Thirumullaivoyal.",
