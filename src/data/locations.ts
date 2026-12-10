@@ -87,11 +87,15 @@ export const branches: Branch[] = [
     region: "Tamil Nadu",
     postalCode: "600072",
     country: "IN",
-    // geo: add from the Pattabiram Google Business Profile once confirmed.
+    // From the Pattabiram Google Business Profile shared by the client (10-Dec-2026):
+    // "Quantum Systems", 478, Chennai - Thiruvallur High Rd, Pattabiram 600072, kgmid /g/11n3ygn3w0.
+    geo: { lat: 13.1194381, lng: 80.0797901 },
+    gbpUrl: "https://maps.google.com/?cid=3434525573708135648",
     phone: business.phones.primary,
     hours: business.hours.summary,
-    mapEmbed: `https://www.google.com/maps?q=${q("478 CTH Road, Pattabiram, Chennai 600072")}&output=embed`,
-    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${q("478 CTH Road, Pattabiram, Chennai 600072")}`,
+    mapEmbed:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d326.5687407479964!2d80.0797901!3d13.1194381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5289e9207fed97%3A0x2fa9e2cff8de3ce0!2sQuantum%20Systems!5e1!3m2!1sen!2sin!4v1796906270730!5m2!1sen!2sin",
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${q("Quantum Systems, 478 CTH Road, Pattabiram, Chennai 600072")}`,
     intro:
       "Our Pattabiram branch is at No. 478 on CTH Road (Chennai–Tiruvallur High Road). It serves customers from Pattabiram and nearby areas on the western side of Chennai, such as Hindu College, Nemilichery, Thiruninravur and Avadi, for laptop and desktop repair, upgrades, data recovery and refurbished laptops.",
     nearby: ["Hindu College", "Nemilichery", "Thiruninravur", "Avadi", "Veppampattu", "Paruthipattu", "Thirumullaivoyal", "Ambattur"],

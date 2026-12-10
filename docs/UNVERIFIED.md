@@ -3,9 +3,9 @@
 | # | Item | Current value on the site | Why it's unverified | Where to change |
 |---|------|---------------------------|---------------------|-----------------|
 | 1 | ~~Ashok Nagar house number~~ | **83/2**, 1st Floor, 53rd Street, 7th Avenue | **Confirmed 10-Dec-2026** by the client's Company Profile (PDF): "#83/2, 53rd Street, 1st Floor, 7th Avenue, Ashok Nagar, Chennai-600083" | `src/data/locations.ts` |
-| 2 | Hours per branch | Mon–Sat 10:30–20:00, Sun closed (both) | Old site gives one set of hours, not per branch | `business.ts` / `locations.ts` |
+| 2 | Hours per branch | Mon–Sat 10:30–20:00, Sun closed (both) | **Conflict found 10-Dec-2026:** the Pattabiram Google profile shows 10:00 AM – 7:00 PM (Thursday: "Closes 7 PM · Opens 10 AM Fri"). Ask the owner for each branch's real hours, then make the website and both Google profiles identical | `business.ts` / `locations.ts` |
 | 3 | Phone per branch | Both branches show +91 98405 15740; alternate +91 98405 15741 (both confirmed in use 7-Dec-2026) | Unknown which number belongs to which branch | `locations.ts` |
-| 4 | Pattabiram Google Maps listing | Map uses an address search, no lat/long | Pattabiram GBP not accessible; needs the exact pin | `locations.ts` (`geo`, `mapEmbed`) |
+| 4 | ~~Pattabiram Google Maps listing~~ | geo 13.1194381, 80.0797901; gbpUrl cid 3434525573708135648; map embed of the listing | **Resolved 10-Dec-2026** from the client's share link (kgmid /g/11n3ygn3w0). The profile itself still needs: website → quantumsystems.store, phone added, hours fixed (see #2) | `locations.ts` |
 | 5 | Branches 3 & 4 | Not published | No addresses supplied | `locations.ts` |
 | 6 | Testimonials (Prashanth, Sirajudeen S) | Shown on home page | Copied from the client's own old site; confirm they're genuine and that the customers allow it | `content.ts` |
 | 7 | On-site support / pickup-drop | Stated as offered; customers asked to check their area | **Service confirmed 10-Dec-2026** (owner's Company Profile). Still open: which areas are covered, and whether it is free or charged | `content.ts` (strengths), `services.ts` |
