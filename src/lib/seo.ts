@@ -87,7 +87,7 @@ export function organizationLd() {
     // website is not listed: quantumsystems.store is the only site in use.
     ...(gbpProfiles().length ? { sameAs: gbpProfiles() } : {}),
     contactPoint: [
-      { "@type": "ContactPoint", telephone: business.phones.primary.tel, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "ta"] },
+      { "@type": "ContactPoint", telephone: business.phones.primary.tel, contactType: "customer service", areaServed: "IN", availableLanguage: ["en"] },
     ],
     subOrganization: publishedBranches.map((b) => ({ "@id": branchId(b) })),
   };

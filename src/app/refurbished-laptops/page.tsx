@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/home/blocks";
 import { Catalog } from "@/components/products/Catalog";
 
 export const metadata = pageMetadata({
-  title: "Second-Hand & Refurbished Laptops in Chennai",
+  title: "Second-Hand & Refurbished Laptops, Chennai",
   description:
     "Second-hand, refurbished and new laptops in Chennai: HP, Dell, Lenovo, Acer, ASUS and Apple. Business, student and gaming laptops at Pattabiram & Ashok Nagar.",
   path: "/refurbished-laptops",

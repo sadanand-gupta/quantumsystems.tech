@@ -80,7 +80,7 @@ export const services: Service[] = [
     summary: "Component-level motherboard diagnosis and repair, often an alternative to replacing the whole board.",
     intro: [
       "When a laptop is dead, won't power on, or has display or GPU faults, the problem is often a single failed component on the motherboard. Chip-level repair finds and replaces that component instead of replacing the whole board.",
-      "Quantum Systems does board-level diagnostics on faulty ICs, broken power-supply circuits and GPU-related problems, using BGA rework and diagnostic equipment. Where the board can be repaired, this often costs much less than a new motherboard.",
+      "Quantum Systems does board-level diagnostics on faulty ICs, broken power-supply circuits and GPU-related problems, using BGA rework stations, oscilloscopes and diagnostic tools. Where the board can be repaired, this often costs much less than a new motherboard.",
     ],
     includes: [
       "No power / dead laptop diagnosis",
@@ -199,7 +199,7 @@ export const services: Service[] = [
     category: "repair",
     image: "/images/services/desktop-repair.webp",
     imageAlt: "Desktop computer being repaired",
-    metaTitle: "Desktop Computer Repair & Service in Chennai",
+    metaTitle: "Desktop Computer Repair in Chennai",
     metaDescription:
       "Desktop PC repair in Chennai: no power, no display, slow PCs, motherboard and power-supply faults, upgrades and Windows support. Ashok Nagar & Pattabiram.",
     summary: "Quick, reliable repair for home and office desktops.",
@@ -208,7 +208,7 @@ export const services: Service[] = [
     ],
     includes: ["Desktop not turning on / no display", "Power-supply (SMPS) replacement", "Desktop motherboard repair", "Hard disk, SSD, RAM and graphics upgrades", "Desktop servicing and internal cleaning", "Overheating and noisy fans", "Windows installation, virus removal and drivers", "Business desktop maintenance"],
     faqs: [
-      { q: "Do you service desktops for small offices?", a: "Yes. Tell us how many systems you have and what's wrong, and we'll discuss how best to handle it. Ask us about on-site support." },
+      { q: "Do you service desktops for small offices?", a: "Yes. Tell us how many systems you have and what's wrong, and we'll discuss how best to handle it. We also offer on-site support; call to check whether we cover your area." },
     ],
     related: ["laptop-ssd-ram-upgrade", "software-it-support", "printer-repair"],
   },
@@ -287,7 +287,7 @@ export const services: Service[] = [
     category: "repair",
     image: "/images/services/laptop-repair.webp",
     imageAlt: "Laptop opened for battery and charging repair",
-    metaTitle: "Laptop Battery Replacement & Charging Repair",
+    metaTitle: "Laptop Battery Replacement in Chennai",
     metaDescription:
       "Laptop not charging, battery draining fast or swollen? We fix batteries, chargers, charging ports and power circuits in Chennai: Pattabiram & Ashok Nagar.",
     summary: "Battery replacement, laptops that won't charge, loose charging ports and power faults.",

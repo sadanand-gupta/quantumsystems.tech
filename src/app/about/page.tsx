@@ -31,11 +31,11 @@ export default function AboutPage() {
             </p>
             <h3>Sales</h3>
             <p>
-              We sell brand-new, refurbished and pre-owned laptops from {business.brandsSold.join(", ")}, along with new desktops and computer accessories. Every refurbished laptop is cleaned and tested before sale, and we stay available for after-sales support.
+              We sell brand-new, refurbished and pre-owned laptops from {business.brandsSold.join(", ")}, along with new desktops and laptop accessories and peripherals. Whether you&apos;re a student, a professional, a gamer or a business owner, our team helps you choose the right configuration for everyday use, high-performance work or office deployment. Every refurbished laptop is cleaned and tested before sale, and we stay available for after-sales support.
             </p>
             <h3>Service</h3>
             <p>
-              Our technicians repair laptops, desktops, MacBooks and printers. Our specialty is chip-level (component-level) motherboard repair: diagnosing faulty ICs, broken power-supply circuits and GPU problems with BGA rework and diagnostic equipment. Repairing the faulty component often avoids the cost of a new motherboard.
+              Our technicians repair laptops, desktops, MacBooks and printers. Our specialty is chip-level (component-level) motherboard repair: diagnosing faulty ICs, broken power-supply circuits and GPU problems with BGA rework stations, oscilloscopes and diagnostic tools. Repairing the faulty component often avoids the cost of a new motherboard.
             </p>
             <h3>Software & rentals</h3>
             <p>
@@ -58,7 +58,11 @@ export default function AboutPage() {
           <div className="card p-8">
             <span className="grid h-12 w-12 place-items-center rounded-xl bg-leaf-50 text-leaf-700"><Target className="h-6 w-6" aria-hidden /></span>
             <h2 className="mt-5 text-2xl">Our mission</h2>
-            <p className="mt-3 text-lg leading-relaxed text-muted">To provide the latest laptops at competitive prices and deliver expert repair solutions.</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-lg leading-relaxed text-muted">
+              <li>Offer the latest laptop models at competitive prices.</li>
+              <li>Build long-term customer relationships through trust and transparency.</li>
+              <li>Deliver high-quality laptop repair and maintenance.</li>
+            </ul>
           </div>
         </div>
       </section>

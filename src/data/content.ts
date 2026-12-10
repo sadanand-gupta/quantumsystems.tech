@@ -74,12 +74,16 @@ export const processSteps = [
   { title: "Collect your device", text: "Pick up your repaired, tested device." },
 ];
 
-/** Strengths stated on the old site, worded without unverifiable claims. */
+/**
+ * Strengths stated on the old site and in the owner's Company Profile (PDF, shared 10-Dec-2026),
+ * worded without unverifiable claims. Pickup & drop, on-site support and genuine spare parts are
+ * from that profile; "certified" is not used (no certification on record).
+ */
 export const strengths = [
-  { title: "Expert chip-level technicians", text: "Component-level motherboard diagnosis and repair with BGA rework and diagnostic equipment, so a single faulty part doesn't mean a new board." },
-  { title: "Clear, upfront estimates", text: "We explain the diagnosis and the estimate before any work begins. No surprises." },
+  { title: "Expert chip-level technicians", text: "Component-level motherboard diagnosis and repair with BGA rework stations, oscilloscopes and diagnostic tools, so a single faulty part doesn't mean a new board." },
+  { title: "Transparent pricing, genuine parts", text: "We explain the diagnosis and the estimate before any work begins, and use genuine spare parts. No surprises." },
   { title: "Multi-brand laptop specialists", text: "Dell, HP, Lenovo, Acer, ASUS and Apple MacBook: every type of laptop repair, plus all desktop services and printers." },
   { title: "7 years of expertise", text: "Established in January 2023, our team brings 7 years of hands-on experience repairing laptops and desktops of every brand." },
   { title: "24/7 online enquiries", text: "Message us on WhatsApp or send the website form any time, day or night. We reply during working hours, Mon–Sat 10:30 AM–8:00 PM." },
-  { title: "After-sales support", text: "Help after your repair or purchase. Just call or WhatsApp. Ask us about on-site support and pickup and drop." },
+  { title: "On-site support, pickup & drop", text: "We offer on-site support and laptop pickup and drop, plus help after every repair or purchase. Call or WhatsApp to check whether we cover your area." },
 ];

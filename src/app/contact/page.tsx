@@ -6,7 +6,8 @@ import { PageHeader } from "@/components/ui/primitives";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { BranchesStrip } from "@/components/home/blocks";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { Suspense } from "react";
+import { EnquiryForm, EnquiryFormFromQuery } from "@/components/contact/EnquiryForm";
 
 export const metadata = pageMetadata({
   title: "Contact Us: Book a Laptop Repair",
@@ -15,10 +16,7 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-type Props = { searchParams: Promise<{ service?: string }> };
-
-export default async function ContactPage({ searchParams }: Props) {
-  const { service = "" } = await searchParams;
+export default function ContactPage() {
   return (
     <>
       <PageHeader
@@ -54,7 +52,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <div className="card p-6 sm:p-8">
             <h2 className="text-2xl">Send an enquiry</h2>
             <p className="mt-1 text-muted">We'll call you back on your mobile number.</p>
-            <div className="mt-6"><EnquiryForm defaultService={service} /></div>
+            <div className="mt-6"><Suspense fallback={<EnquiryForm />}><EnquiryFormFromQuery /></Suspense></div>
           </div>
         </div>
       </section>

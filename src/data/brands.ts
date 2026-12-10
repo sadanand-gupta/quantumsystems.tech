@@ -6,6 +6,8 @@
 export type Brand = {
   slug: string;
   name: string;
+  /** The company behind the brand, when it differs from `name` (warranty and trademark wording). */
+  maker?: string;
   lines: string[];
   common: string[];
   note: string;
@@ -50,6 +52,7 @@ export const brands: Brand[] = [
   {
     slug: "macbook-repair",
     name: "Apple MacBook",
+    maker: "Apple",
     lines: ["MacBook Air", "MacBook Pro", "iMac"],
     common: ["Battery and charging problems", "Display problems", "Keyboard and trackpad faults", "Logic-board diagnosis", "macOS installation and data issues"],
     note: "Independent MacBook service. We are not an Apple Authorised Service Provider. For AppleCare or warranty repairs, contact Apple.",

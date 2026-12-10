@@ -120,7 +120,8 @@
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* No opacity fade: hero text must be visible from the first paint (an opacity-0 start delays LCP). */
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
 .animate-rise { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

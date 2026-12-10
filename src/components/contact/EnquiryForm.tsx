@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Loader2, Send } from "lucide-react";
 import { publishedBranches } from "@/data/locations";
 import { services } from "@/data/services";
@@ -132,4 +133,14 @@ export function EnquiryForm({ defaultService = "" }: { defaultService?: string }
       <p className="text-xs text-muted">We use these details only to respond to your enquiry. See our <a href="/privacy-policy" className="underline">privacy policy</a>.</p>
     </form>
   );
+}
+
+/**
+ * Pre-selects the service from `?service=` in the browser, so /contact itself can stay a static,
+ * cached page (reading searchParams on the server made it render on every request).
+ * Wrap it in <Suspense fallback={<EnquiryForm />}> so the plain form is in the static HTML.
+ */
+export function EnquiryFormFromQuery() {
+  const service = useSearchParams().get("service") ?? "";
+  return <EnquiryForm key={service} defaultService={service} />;
 }

@@ -40,7 +40,7 @@ export default async function BrandPage({ params }: Props) {
   const faqs = [
     {
       q: `Is Quantum Systems an authorised ${b.name} service centre?`,
-      a: `No. We are an independent laptop repair business. For repairs covered by ${b.name}'s warranty, contact ${b.name} or its authorised service centre. For out-of-warranty repairs, upgrades and chip-level work, we can help.`,
+      a: `No. We are an independent laptop repair business. For repairs covered by ${b.maker ?? b.name}'s warranty, contact ${b.maker ?? b.name} or its authorised service centre. For out-of-warranty repairs, upgrades and chip-level work, we can help.`,
     },
     {
       q: `Which ${b.name} models do you repair?`,
@@ -78,7 +78,7 @@ export default async function BrandPage({ params }: Props) {
           <div>
             <p className="mb-6 flex gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-800">
               <Info className="mt-0.5 h-4.5 w-4.5 shrink-0" aria-hidden />
-              Quantum Systems is an independent repair business, not an authorised {b.name} service centre. {b.name} is a trademark of its owner.
+              Quantum Systems is an independent repair business, not an authorised {b.name} service centre. {b.maker ?? b.name} is a trademark of its owner.
             </p>
             <div className="prose-qs">
               <p>{b.note}</p>

@@ -2,14 +2,14 @@
 
 | # | Item | Current value on the site | Why it's unverified | Where to change |
 |---|------|---------------------------|---------------------|-----------------|
-| 1 | Ashok Nagar house number | **83/2**, 1st Floor, 53rd Street, 7th Avenue | Old sales page says 83/1 | `src/data/locations.ts` |
+| 1 | ~~Ashok Nagar house number~~ | **83/2**, 1st Floor, 53rd Street, 7th Avenue | **Confirmed 10-Dec-2026** by the client's Company Profile (PDF): "#83/2, 53rd Street, 1st Floor, 7th Avenue, Ashok Nagar, Chennai-600083" | `src/data/locations.ts` |
 | 2 | Hours per branch | Mon–Sat 10:30–20:00, Sun closed (both) | Old site gives one set of hours, not per branch | `business.ts` / `locations.ts` |
 | 3 | Phone per branch | Both branches show +91 98405 15740; alternate +91 98405 15741 (both confirmed in use 7-Dec-2026) | Unknown which number belongs to which branch | `locations.ts` |
 | 4 | Pattabiram Google Maps listing | Map uses an address search, no lat/long | Pattabiram GBP not accessible; needs the exact pin | `locations.ts` (`geo`, `mapEmbed`) |
 | 5 | Branches 3 & 4 | Not published | No addresses supplied | `locations.ts` |
 | 6 | Testimonials (Prashanth, Sirajudeen S) | Shown on home page | Copied from the client's own old site; confirm they're genuine and that the customers allow it | `content.ts` |
-| 7 | On-site support / pickup-drop | "Ask us about…" wording only | Old site claims it; confirm it's actually offered, and in which areas | `content.ts` (strengths) |
-| 8 | "BGA rework and diagnostic equipment" | Mentioned on chip-level and About pages | From old site's About text; confirm it's still accurate | `services.ts`, `about/page.tsx` |
+| 7 | On-site support / pickup-drop | Stated as offered; customers asked to check their area | **Service confirmed 10-Dec-2026** (owner's Company Profile). Still open: which areas are covered, and whether it is free or charged | `content.ts` (strengths), `services.ts` |
+| 8 | ~~"BGA rework stations, oscilloscopes and diagnostic tools"~~ | Chip-level service, About page, strengths | **Confirmed 10-Dec-2026** by the client's Company Profile | `services.ts`, `about/page.tsx`, `content.ts` |
 | 9 | Mac repair scope | "Independent, not Apple Authorised" | Old site said "Apple-certified repair experts". Not repeated without proof | `services.ts` |
 | 10 | Rentals still offered | All 5 rental types listed | From old site; confirm each is current | `content.ts` |
 | 11 | Refurbished stock, prices, warranty | Catalogue empty, "ask for stock" | No inventory supplied | `products.ts` |
@@ -17,6 +17,7 @@
 | 13 | Email for enquiries | contact@quantumsystems.store (main) + quantumsystemsch@gmail.com | Confirmed 7-Dec-2026. The mailbox for contact@ must exist at the domain's email host | `ENQUIRY_TO` env var |
 | 14 | Languages | Schema says English and Tamil | Confirm staff assist in Tamil | `lib/seo.ts` |
 | 15 | Domain | quantumsystems.store | "Subject to availability and client approval" | `NEXT_PUBLIC_SITE_URL` |
+| 16 | "Certified technicians" / "certified refurbished" | Not on the site | The owner's Company Profile (10-Dec-2026) uses these words. Use only if the owner names the certification (who issued it). "Genuine spare parts" from the same profile **is** now on the site | `content.ts` (strengths) |
 
 **Not shown anywhere, on purpose:** proprietor's name, GSTIN, prices, turnaround times, warranty periods, years of experience, certifications, "authorised service centre", ratings or review counts.
 

@@ -23,7 +23,7 @@ export function generateStaticParams() {
 
 const META: Record<string, { title: string; description: string }> = {
   "ashok-nagar": {
-    title: "Laptop Service Centre in Ashok Nagar, Chennai",
+    title: "Laptop Service Centre in Ashok Nagar",
     description:
       "Best laptop service centre in Ashok Nagar, Chennai: Quantum Systems head office, 53rd Street, 7th Avenue. Expert chip-level technicians, 7 years of expertise.",
   },

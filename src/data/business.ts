@@ -28,7 +28,8 @@ export const business = {
     schema: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:30", closes: "20:00" }],
   },
   oldWebsite: "https://www.quantumsystems.tech/",
-  reviewsUrl: "https://www.google.com/search?q=Quantum+systems+Ashok+Nagar+Reviews",
+  /** Ashok Nagar Google Business Profile (shows its reviews). Was a plain Google search link. */
+  reviewsUrl: "https://maps.google.com/?cid=8062607197606008123",
   brandsSold: ["HP", "Dell", "Lenovo", "Acer", "ASUS", "Apple"],
   /** Confirmed by the client 8-Dec-2026. */
   founded: "2023-01-26",

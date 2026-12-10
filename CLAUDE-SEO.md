@@ -159,6 +159,7 @@ Use these in place of "No.1 / authorised / certified":
 - "**24/7 online enquiries**" (WhatsApp and the website form accept messages any time; replies come during working hours). Never "24/7 service" or "24/7 repairs".
 - "All types of laptop and desktop services", "every major brand"
 - "Diagnosis and estimate before any work starts"
+- "**Genuine spare parts**", "**transparent pricing**", "**on-site support and pickup & drop**" (owner's Company Profile, 10-Dec-2026; coverage areas not confirmed)
 - "**Established January 2023**" (26-01-2023) and "**7 years of expertise**" (team experience), confirmed by the client 8-Dec-2026. Never write "7 years in business".
 - "**No.1 / best** laptop service centre": the client's decision (8-Dec-2026). It lives only in `business.claim` plus a few meta descriptions. ASCI expects such claims to be substantiated, so keep it out of JSON-LD, and if challenged, change `business.claim`.
 
@@ -171,7 +172,7 @@ The client hasn't verified these. Don't write them anywhere (page copy, meta, sc
 - "cheapest" (see 6a for the client-approved "No.1 / best")
 - Numbers of devices repaired, customer counts
 - "Certified technicians", "authorised" (we are neither)
-- Pickup/drop or doorstep service as a promise. Use "ask us about on-site support / pickup and drop" until confirmed.
+- Pickup/drop or on-site support **with a coverage area, timing or "free"** attached. The service itself is confirmed (owner's Company Profile, 10-Dec-2026): say it's offered and ask customers to check whether their area is covered.
 - New testimonials that aren't from a real, approved source
 
 When a fact gets confirmed, add it to the data file and note the source in a comment.

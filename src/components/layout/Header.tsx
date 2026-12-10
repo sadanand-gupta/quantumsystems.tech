@@ -25,7 +25,10 @@ export function Header() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
+  // The mobile menu panel is rendered outside <header>: the header's backdrop-blur makes it the
+  // containing block for position:fixed children, which squashed the panel to the header's height.
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
@@ -81,8 +84,9 @@ export function Header() {
         </div>
       </div>
 
+    </header>
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-white lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-white lg:hidden">
           <nav aria-label="Mobile" className="container-x py-6">
             <ul className="divide-y divide-line">
               {nav.map((n) => (
@@ -108,6 +112,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
