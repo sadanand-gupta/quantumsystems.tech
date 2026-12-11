@@ -10,9 +10,9 @@ import { telLink, whatsappLink } from "@/lib/whatsapp";
 
 export function ImageCard({ title, text, href, image, cta = "Learn more" }: { title: string; text: string; href: string; image: string; cta?: string }) {
   return (
-    <Link href={href} className="group card card-hover flex flex-col overflow-hidden">
-      <div className="relative aspect-[16/10] overflow-hidden bg-soft">
-        <Image src={image} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+    <Link href={href} className="group card card-hover reveal flex flex-col overflow-hidden">
+      <div className="shine relative aspect-[16/10] overflow-hidden bg-soft">
+        <Image src={image} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg">{title}</h3>
@@ -27,7 +27,7 @@ export function ImageCard({ title, text, href, image, cta = "Learn more" }: { ti
 
 export function BranchCard({ b, showMap = false }: { b: Branch; showMap?: boolean }) {
   return (
-    <article className="card card-hover flex flex-col overflow-hidden">
+    <article className="card card-hover reveal flex flex-col overflow-hidden">
       {showMap && (
         <iframe
           title={`Map of ${b.name}`}

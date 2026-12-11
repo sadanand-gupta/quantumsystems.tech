@@ -16,6 +16,9 @@ import { FaqList, JsonLd, SectionHeading } from "@/components/ui/primitives";
 import { btn, cx } from "@/components/ui/styles";
 import { BranchCard, CtaBand } from "@/components/home/blocks";
 import { ProductCard } from "@/components/products/ProductCard";
+import { ImageSlider } from "@/components/ui/ImageSlider";
+import { ImageMarquee } from "@/components/ui/ImageMarquee";
+import { gallery, heroSlides } from "@/data/gallery";
 
 export const metadata = pageMetadata({
   title: "Laptop Service Centre Pattabiram & Ashok Nagar | Quantum Systems",
@@ -78,16 +81,7 @@ export default function HomePage() {
           <div className="relative lg:pl-4">
             <div className="ring-gradient relative rounded-[2rem] bg-white/70 p-2.5 shadow-[var(--shadow-lift)] backdrop-blur">
               <div className="overflow-hidden rounded-[1.6rem] border border-line bg-white">
-                <Image
-                  src="/images/business/laptops-hero.webp"
-                  alt="Laptops serviced and sold at Quantum Systems"
-                  width={1600}
-                  height={800}
-                  priority
-                  fetchPriority="high"
-                  sizes="(min-width:1024px) 46vw, 100vw"
-                  className="h-auto w-full object-cover"
-                />
+                <ImageSlider slides={heroSlides} label="Quantum Systems services" sizes="(min-width:1024px) 46vw, 100vw" priority interval={5500} />
                 <div className="grid grid-cols-3 divide-x divide-line border-t border-line text-center">
                   {[["Sales", "New & refurbished"], ["Service", "All brands"], ["Rentals", "Laptops & IT"]].map(([t, s]) => (
                     <div key={t} className="px-2 py-3.5">
@@ -162,11 +156,11 @@ export default function HomePage() {
                   key={c.href}
                   href={c.href}
                   className={cx(
-                    "group card card-hover relative flex overflow-hidden",
+                    "group card card-hover reveal relative flex overflow-hidden",
                     feature ? "flex-col sm:col-span-2 lg:row-span-2" : wide ? "flex-col sm:col-span-2 sm:flex-row" : "flex-col",
                   )}
                 >
-                  <div className={cx("relative overflow-hidden bg-soft", feature ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : wide ? "aspect-[16/10] sm:aspect-auto sm:w-1/2" : "aspect-[16/10]")}>
+                  <div className={cx("shine relative overflow-hidden bg-soft", feature ? "aspect-[16/10] lg:aspect-auto lg:flex-1" : wide ? "aspect-[16/10] sm:aspect-auto sm:w-1/2" : "aspect-[16/10]")}>
                     <Image src={c.image} alt="" fill sizes={feature ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"} className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                     {feature && <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />}
                   </div>
@@ -193,6 +187,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* GALLERY: every service image, each linking to the page for that search */}
+      <section aria-labelledby="explore-heading" className="overflow-hidden border-y border-line bg-gradient-to-b from-white to-brand-50/50 py-16 sm:py-20">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Repair · Buy · Rent</p>
+              <h2 id="explore-heading" className="mt-4 text-3xl sm:text-[2.35rem] sm:leading-[1.12]">Repair it, upgrade it, buy one or rent one</h2>
+              <p className="lead mt-3">Laptop and desktop repair, software installation, second-hand and new laptops, and laptops, projectors and servers on rent, from our Pattabiram and Ashok Nagar branches.</p>
+            </div>
+            <Link href="/services" className={cx(btn.base, btn.outline, "px-5 py-2.5 text-sm")}>See every service <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </div>
+        </div>
+        <div className="mt-10">
+          <ImageMarquee items={gallery} />
+        </div>
+      </section>
+
       {/* WHY CHOOSE */}
       <section className="section bg-soft">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -206,7 +217,7 @@ export default function HomePage() {
             {strengths.map((s, i) => {
               const Icon = strengthIcons[i % strengthIcons.length];
               return (
-                <li key={s.title} className="card card-hover p-6">
+                <li key={s.title} className="card card-hover reveal p-6">
                   <span className="icon-chip"><Icon className="h-5 w-5" aria-hidden /></span>
                   <h3 className="mt-4 text-lg">{s.title}</h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
@@ -264,7 +275,7 @@ export default function HomePage() {
           </div>
           <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {processSteps.map((s, i) => (
-              <li key={s.title} className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:border-brand/40 hover:bg-white/[0.07]">
+              <li key={s.title} className="group reveal relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-brand/40 hover:bg-white/[0.07]">
                 <span className="bg-gradient-to-br from-brand to-leaf bg-clip-text text-4xl font-extrabold text-transparent">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-lg text-white">{s.title}</h3>
                 <p className="mt-1.5 text-white/65">{s.text}</p>
@@ -281,7 +292,7 @@ export default function HomePage() {
             <SectionHeading eyebrow="What customers say" title="Feedback from our customers" center />
             <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
               {testimonials.map((t) => (
-                <figure key={t.name} className="card p-7">
+                <figure key={t.name} className="card reveal p-7">
                   <Quote className="h-7 w-7 text-brand" aria-hidden />
                   <blockquote className="mt-4 text-lg leading-relaxed text-ink">{t.text}</blockquote>
                   <figcaption className="mt-5 text-sm font-semibold text-muted">— {t.name}</figcaption>

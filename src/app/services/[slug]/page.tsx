@@ -12,6 +12,8 @@ import { btn, cx } from "@/components/ui/styles";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { BranchCard, CtaBand, ImageCard } from "@/components/home/blocks";
+import { ImageSlider } from "@/components/ui/ImageSlider";
+import { serviceGalleries } from "@/data/gallery";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -72,7 +74,13 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <div className="card overflow-hidden">
-              <Image src={s.image} alt={s.imageAlt} width={900} height={600} sizes="(min-width:1024px) 35vw, 100vw" className="h-auto w-full" />
+              {serviceGalleries[s.slug] ? (
+                <ImageSlider slides={serviceGalleries[s.slug]} label={`${s.navLabel} images`} sizes="(min-width:1024px) 35vw, 100vw" aspect="aspect-[3/2]" />
+              ) : (
+                <div className="group shine relative overflow-hidden">
+                  <Image src={s.image} alt={s.imageAlt} width={900} height={600} sizes="(min-width:1024px) 35vw, 100vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+                </div>
+              )}
               <div className="p-6">
                 <h2 className="text-lg">Get help with {s.navLabel.toLowerCase()}</h2>
                 <p className="mt-2 text-sm text-muted">Share your device model and a photo of the problem for quicker guidance.</p>

@@ -15,7 +15,7 @@ All originals are in `_source/original-images/`, downloaded 7-Dec-2026 from `htt
 | services/printer-repair.webp | printer repair.jpeg | Printer service | Printer repair | Stock-style |
 | services/nas-server.webp | nas.jpg | Storage/server | Data recovery | Stock-style |
 | services/operating-systems.webp | os.png | OS logos | Software & IT | Contains Apple/Linux/Windows marks: descriptive use |
-| services/antivirus.webp, ms-office.webp, adobe.webp | anti.png, ms office.png, ad.JPG | Software | Not currently used | Optimised, available |
+| services/antivirus.webp, ms-office.webp, adobe.webp | anti.png, ms office.png, ad.JPG | Software boxes / app icons | Home gallery strip, Software & IT and Windows/virus service sliders | Third-party marks: descriptive use |
 | services/refurbished-laptops.webp | sales 1.jpg | "Refurb, Reuse, Recycle" laptops | Refurbished section, home card | Stock-style |
 | services/new-laptops.webp | sales 2.jpg | Laptops | Refurbished page (empty state) | Stock-style |
 | services/laptop-rental.webp | rental lap.png | Laptop | Rentals | Stock-style |
@@ -23,6 +23,8 @@ All originals are in `_source/original-images/`, downloaded 7-Dec-2026 from `htt
 | services/network-rental.webp | network-switch-with-cables.jpg | Network switch | Rentals | Stock-style |
 | services/mac-rental.webp | rental_apple-removebg-preview.png | Apple devices | Rentals | Stock-style |
 | services/projector-rental.webp | projector.png | Projector | Rentals | Stock-style |
+
+Since 11-Dec-2026 every image above is also used in `src/data/gallery.ts` (home hero slider, home "Repair · Buy · Rent" strip, rentals/sales/service sliders). Alt text there describes the image, never "our shop".
 
 ## Needed from the client (highest SEO and trust value)
 Please send these as original photos from a phone, in landscape, well lit:

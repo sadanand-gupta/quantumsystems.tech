@@ -162,6 +162,26 @@ export function serviceLd(s: Service) {
   };
 }
 
+/** A non-repair offering (rentals, laptop sales) provided by both branches, with its item list. */
+export function offeringLd({ name, serviceType, description, path, items }: { name: string; serviceType: string; description: string; path: string; items: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(path),
+    provider: publishedBranches.map((b) => ({ "@id": branchId(b) })),
+    areaServed: { "@type": "City", name: "Chennai" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: items.map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
+    },
+  };
+}
+
 export function productLd(p: Product) {
   return {
     "@context": "https://schema.org",

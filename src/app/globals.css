@@ -37,6 +37,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Anchor jumps (#main, #faq…) land below the sticky header instead of under it. */
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -126,3 +128,51 @@
 
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Slow zoom on the active slider image (duration set inline per slider). */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.animate-kenburns { animation-name: kenburns; animation-timing-function: ease-out; animation-fill-mode: both; }
+
+/* Endless image strip. The track holds two identical lists, so -50% lands exactly on the copy. */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track { animation: marquee 70s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+
+/* Light sweep across an image when its card is hovered. */
+.shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(.2,.7,.2,1);
+}
+.group:hover .shine::after { transform: translateX(120%); }
+
+/*
+ * Scroll-reveal and the header progress bar use CSS scroll-driven animations: no JavaScript,
+ * and content is always in the HTML for crawlers. Browsers without support (or with reduced
+ * motion) simply show everything with no animation. Elements already on screen at load are
+ * past the animation range, so they render fully visible (no LCP or CLS cost).
+ */
+@keyframes reveal { from { opacity: 0; transform: translateY(32px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.scroll-progress { display: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .scroll-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}

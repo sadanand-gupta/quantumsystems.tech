@@ -58,8 +58,8 @@ Keep this mapping stable. Two pages must not target the same primary phrase.
 | `/services/mac-repair` | MacBook repair Chennai | Mac service (independent) |
 | `/services/printer-repair` | printer repair Chennai | printer service |
 | `/services/software-it-support` | software installation / IT support Chennai | Windows installation, NAS setup |
-| `/refurbished-laptops` | refurbished laptops Chennai | second-hand laptops Pattabiram, used laptops near me |
-| `/rentals` | laptop rental Chennai | projector rental, desktop rental |
+| `/refurbished-laptops` | refurbished laptops Chennai | second-hand laptops Pattabiram, used laptops near me, used laptop for students, buy new laptop (FAQ + branch block, 11-Dec-2026) |
+| `/rentals` | laptop rental Chennai | laptop on rent, projector rental, desktop / MacBook / server rental (FAQ, Service + OfferCatalog schema, 11-Dec-2026) |
 
 Added for common searches (7-Dec-2026):
 

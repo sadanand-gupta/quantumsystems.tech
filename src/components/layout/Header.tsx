@@ -14,8 +14,16 @@ import { btn, cx } from "@/components/ui/styles";
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+  // Shadow once the page scrolls. Height never changes, so there is no layout shift.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -29,7 +37,15 @@ export function Header() {
   // containing block for position:fixed children, which squashed the panel to the header's height.
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
+    {/* Solid white: a see-through header turned grey over dark sections (footer, process band)
+        and showed the logo's white box. No backdrop-blur: cheaper to repaint while scrolling. */}
+    <header
+      className={cx(
+        "sticky top-0 z-40 border-b bg-white transition-[box-shadow,border-color] duration-300",
+        scrolled ? "border-line shadow-[0_6px_24px_-12px_rgb(11_18_32/0.25)]" : "border-line/70",
+      )}
+    >
+      <div aria-hidden className="scroll-progress absolute inset-x-0 bottom-[-1px] h-0.5 bg-gradient-to-r from-brand via-brand-600 to-leaf" />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>

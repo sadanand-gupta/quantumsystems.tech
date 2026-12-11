@@ -25,3 +25,9 @@
 - Battery replacement, charging-port replacement, hinge repair, internal cleaning and water-damage repair are all offered.
 - All types of laptop services (all brands) and all types of desktop services are offered.
 These no longer need confirming. The service and brand pages state them as facts.
+
+## Sales and rentals questions (added 11-Dec-2026)
+Common searches we can't answer yet. Ask the client before adding them to FAQs:
+- Do we buy old laptops or offer exchange? ("sell old laptop", "laptop exchange offer")
+- Rentals: minimum rental period, deposit / ID needed, delivery areas and charges, rental to individual students.
+- Refurbished laptops: standard warranty period (currently "terms depend on the laptop").

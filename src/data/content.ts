@@ -7,6 +7,65 @@ export const rentals = [
   { name: "Projector Rental", image: "/images/services/projector-rental.webp", text: "HD projectors for meetings, training and classrooms." },
 ];
 
+/**
+ * Rentals FAQs, written for how people search ("laptop on rent", "projector rental", "rent a laptop
+ * for a few days"). Only facts already on the site: what we rent and what it's for. No prices,
+ * minimum periods, deposits or delivery areas (not confirmed, see docs/UNVERIFIED.md).
+ */
+export const rentalFaqs = [
+  {
+    q: "Can I rent a laptop in Chennai for a short period?",
+    a: "Yes. We rent laptops for short-term needs such as training sessions, events, exams and office projects. Tell us how many laptops you need, the dates and any minimum specification, and we'll confirm availability and terms.",
+  },
+  {
+    q: "What equipment can I rent from Quantum Systems?",
+    a: "Laptops, desktops, Mac devices (MacBooks and iMacs), network switches, servers and HD projectors.",
+  },
+  {
+    q: "Do you rent projectors for meetings, training or classrooms?",
+    a: "Yes. We rent HD projectors for meetings, training sessions and classrooms. Share the date, the venue and how many you need.",
+  },
+  {
+    q: "How much does it cost to rent a laptop?",
+    a: "Rental charges depend on the equipment, the specification, the quantity and the rental period, so we quote each request individually. Send us the details on WhatsApp for a quote.",
+  },
+  {
+    q: "Can you install software on rented laptops?",
+    a: "Tell us the software you need when you enquire, for example Windows, MS Office or other applications, and we'll confirm what we can set up before handover.",
+  },
+  {
+    q: "Which branch handles laptop rentals?",
+    a: "Both branches. Contact our Pattabiram branch on CTH Road if you're in Avadi, Hindu College, Nemilichery, Thiruninravur or nearby, or our Ashok Nagar head office if you're in K.K. Nagar, West Mambalam, Vadapalani or T. Nagar. Share your location and we'll confirm collection or delivery options.",
+  },
+];
+
+/**
+ * Laptop sales FAQs ("second hand laptop near me", "used laptop for students", "refurbished laptop
+ * warranty"). No prices or warranty periods: those depend on the laptop and are confirmed per sale.
+ */
+export const salesFaqs = [
+  {
+    q: "Where can I buy a second-hand laptop near Pattabiram or Avadi?",
+    a: "At our Pattabiram branch on CTH Road, the closest Quantum Systems shop for Avadi, Hindu College, Nemilichery and Thiruninravur. In central Chennai, visit our Ashok Nagar head office, near K.K. Nagar, West Mambalam and Vadapalani. Stock changes often, so WhatsApp us first to check what's available.",
+  },
+  {
+    q: "Do you sell used laptops for students?",
+    a: "Yes. We have budget and business laptops that suit online classes, coursework and office documents. Tell us your course and budget and we'll suggest options. For most students, a laptop with an SSD and at least 8 GB of RAM is a sensible starting point.",
+  },
+  {
+    q: "Do refurbished laptops come with a warranty?",
+    a: "Warranty and after-sales terms depend on the specific laptop. Ask us before you buy and we'll tell you the terms for that laptop.",
+  },
+  {
+    q: "Do you sell new laptops as well as second-hand ones?",
+    a: "Yes. We sell new laptops and desktops as well as refurbished and pre-owned laptops from HP, Dell, Lenovo, Acer, ASUS and Apple.",
+  },
+  {
+    q: "Can a second-hand laptop be upgraded with an SSD or more RAM?",
+    a: "Usually, yes. We do SSD and RAM upgrades. Ask about upgrading the laptop you're interested in, and we'll tell you what that model supports.",
+  },
+];
+
 /** General FAQs: no prices, turnaround times or guarantees. */
 export const generalFaqs = [
   {

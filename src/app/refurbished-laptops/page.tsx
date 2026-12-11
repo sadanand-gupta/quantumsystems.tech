@@ -1,14 +1,18 @@
-import Image from "next/image";
+import Link from "next/link";
 import { Check, Laptop } from "lucide-react";
 import { business } from "@/data/business";
 import { products, refurbishedTypes } from "@/data/products";
-import { pageMetadata } from "@/lib/seo";
+import { salesFaqs } from "@/data/content";
+import { salesSlides } from "@/data/gallery";
+import { serviceAreas } from "@/data/areas";
+import { faqLd, pageMetadata } from "@/lib/seo";
 import { whatsappLink } from "@/lib/whatsapp";
-import { PageHeader, SectionHeading } from "@/components/ui/primitives";
+import { FaqList, JsonLd, PageHeader, SectionHeading } from "@/components/ui/primitives";
+import { ImageSlider } from "@/components/ui/ImageSlider";
 import { btn, cx } from "@/components/ui/styles";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { CtaBand } from "@/components/home/blocks";
+import { BranchesStrip, CtaBand } from "@/components/home/blocks";
 import { Catalog } from "@/components/products/Catalog";
 
 export const metadata = pageMetadata({
@@ -41,8 +45,8 @@ export default function RefurbishedPage() {
             <Catalog products={products} />
           ) : (
             <div className="grid items-center gap-10 rounded-3xl border border-line bg-soft p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
-              <div className="overflow-hidden rounded-2xl bg-white">
-                <Image src="/images/services/new-laptops.webp" alt="Laptops available at Quantum Systems" width={900} height={491} sizes="(min-width:1024px) 45vw, 100vw" className="h-auto w-full" />
+              <div className="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-card)]">
+                <ImageSlider slides={salesSlides} label="Laptops for sale" sizes="(min-width:1024px) 45vw, 100vw" aspect="aspect-[16/9]" />
               </div>
               <div>
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-white text-brand-700 shadow-sm"><Laptop className="h-6 w-6" aria-hidden /></span>
@@ -66,7 +70,7 @@ export default function RefurbishedPage() {
           <SectionHeading eyebrow="Choose by need" title="Types of laptops we sell" />
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {refurbishedTypes.map((t) => (
-              <li key={t.name} className="card p-6">
+              <li key={t.name} className="card card-hover reveal p-6">
                 <h3 className="text-lg">{t.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t.text}</p>
               </li>
@@ -92,6 +96,28 @@ export default function RefurbishedPage() {
           </div>
         </div>
       </section>
+      <section className="section">
+        <div className="container-x">
+          <SectionHeading eyebrow="Where to buy" title="Buy a second-hand or new laptop at our Chennai shops" text="Visit a branch to see a laptop before you buy. Both branches sell refurbished, pre-owned and new laptops, and can upgrade the SSD or RAM." />
+          <div className="mt-8"><BranchesStrip /></div>
+          <p className="mt-6 text-muted">
+            Looking for a used laptop near{" "}
+            {serviceAreas.map((a, i) => (
+              <span key={a.slug}>{i > 0 && ", "}<Link href={`/service-areas/${a.slug}`} className="font-semibold text-brand-700 hover:underline">{a.name}</Link></span>
+            ))}
+            ? Each area page names the nearest branch. Need one only for a few days? See <Link href="/rentals" className="font-semibold text-brand-700 hover:underline">laptop rental</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section bg-soft">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading eyebrow="FAQ" title="Buying a second-hand laptop: common questions" />
+          <FaqList faqs={salesFaqs} />
+        </div>
+        <JsonLd data={faqLd(salesFaqs)} />
+      </section>
+
       <CtaBand title="Looking for a laptop on a budget?" text="Tell us what you need it for and your budget. We'll suggest refurbished or new options that fit." message={STOCK_MSG} />
     </>
   );
