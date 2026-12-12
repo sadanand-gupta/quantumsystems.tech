@@ -22,25 +22,25 @@ export function GET() {
   add(
     `# ${business.name}`,
     "",
-    `> ${business.name} is an independent laptop and computer service centre in Chennai, Tamil Nadu, India, with two shops: a head office in Ashok Nagar and a branch on CTH Road, Pattabiram. It repairs all laptop brands and desktops (including chip-level motherboard repair), sells new, refurbished and second-hand laptops, installs software and rents laptops and IT equipment. Established ${business.foundedDisplay}; the team has ${business.expertiseYears} years of laptop repair expertise.`,
+    `> ${business.name} is an independent laptop and computer service center with two shops in Chennai, Tamil Nadu, India: a branch on CTH Road, Pattabiram, and a head office in Ashok Nagar. It repairs all laptop brands and desktops (including chip-level motherboard repair), sells new, refurbished and second-hand laptops, installs software and rents laptops and IT equipment. Established ${business.foundedDisplay}, with ${business.expertiseYears} years of computer repair experience (since ${business.experienceSince}).`,
     "",
     "## Key facts",
     `- Business name: ${business.name}`,
-    `- Established: 26 January 2023`,
-    `- Team experience: ${business.expertiseYears} years of hands-on laptop and computer repair`,
+    `- Established: ${business.foundedDisplay}`,
+    `- Experience: ${business.expertiseYears} years in computer installation, troubleshooting and repair (since ${business.experienceSince})`,
     `- Phone: ${business.phones.primary.display} and ${business.phones.secondary.display}`,
     `- WhatsApp: ${business.phones.primary.display} (https://wa.me/${business.whatsapp}); online enquiries accepted 24/7, replies during working hours`,
     `- Email: ${business.email}`,
-    `- Hours: ${business.hours.summary}`,
+    `- Hours: ${publishedBranches.map((b) => `${b.shortName} ${b.hours}`).join("; ")}`,
     `- Website: ${SITE_URL}`,
-    `- Status: independent repair business. Not an authorised service centre for Dell, HP, Lenovo, Acer, ASUS or Apple; brand warranty claims go to the brand.`,
+    `- Status: independent repair business. Not an authorised service center for Dell, HP, Lenovo, Acer, ASUS or Apple; brand warranty claims go to the brand.`,
     `- Pricing: repair cost depends on diagnosis; an estimate is given before any work starts. No fixed online prices.`,
     "",
     "## Branches (physical shops)",
   );
   for (const b of publishedBranches) {
     add(
-      `- [${b.name}](${u(`/locations/${b.slug}`)}): ${fullAddress(b)}. Phone ${b.phone.display}. ${b.hours}. Nearby areas: ${b.nearby.join(", ")}. Directions: ${b.directionsUrl}`,
+      `- [${b.name}](${u(`/locations/${b.slug}`)}): ${fullAddress(b)}. Phone ${b.phone.display}. ${b.hours}. Nearby areas: ${b.nearby.join(", ")}. ${b.gbpUrl ? `Google Maps: ${b.gbpUrl}. ` : ""}Directions: ${b.directionsUrl}`,
     );
   }
 

@@ -74,11 +74,19 @@ export const generalFaqs = [
   },
   {
     q: "What are your working hours?",
-    a: "Monday to Saturday, 10:30 AM to 8:00 PM. We are closed on Sundays. Call ahead on public holidays.",
+    a: "Pattabiram is open Monday to Saturday, 10:00 AM to 7:00 PM. Ashok Nagar is open Monday to Saturday, 10:30 AM to 8:00 PM. Both shops are closed on Sundays. Call ahead on public holidays.",
   },
   {
-    q: "Where is the nearest laptop service centre?",
-    a: "Quantum Systems has two laptop and computer service centres in Chennai. In western Chennai (Pattabiram, Avadi, Hindu College, Nemilichery, Thiruninravur), visit No. 478, CTH Road, Pattabiram. In central Chennai (Ashok Nagar, K.K. Nagar, West Mambalam, Vadapalani), visit our head office at No. 83/2, 53rd Street, 7th Avenue, Ashok Nagar. Both repair all laptop brands and desktops.",
+    q: "Where is the nearest laptop shop or laptop service center?",
+    a: "Quantum Systems has two laptop shops in Chennai, and both are also laptop and computer service centers. In western Chennai (Pattabiram, Avadi, Hindu College, Nemilichery, Thiruninravur), visit No. 478, CTH Road, Pattabiram. In central Chennai (Ashok Nagar, K.K. Nagar, West Mambalam, Vadapalani), visit our head office at No. 83/2, 53rd Street, 7th Avenue, Ashok Nagar. Both repair all laptop brands and desktops.",
+  },
+  {
+    q: "How much experience does Quantum Systems have?",
+    a: "20 years. We started in computer installation and troubleshooting in 2006, and opened Quantum Systems in January 2021.",
+  },
+  {
+    q: "Do you offer laptop service at home in Chennai?",
+    a: "We offer on-site support and laptop pickup and drop. Call or WhatsApp us with your location and the problem, and we'll tell you whether we cover your area.",
   },
   {
     q: "How much will my laptop repair cost?",
@@ -142,7 +150,7 @@ export const strengths = [
   { title: "Expert chip-level technicians", text: "Component-level motherboard diagnosis and repair with BGA rework stations, oscilloscopes and diagnostic tools, so a single faulty part doesn't mean a new board." },
   { title: "Transparent pricing, genuine parts", text: "We explain the diagnosis and the estimate before any work begins, and use genuine spare parts. No surprises." },
   { title: "Multi-brand laptop specialists", text: "Dell, HP, Lenovo, Acer, ASUS and Apple MacBook: every type of laptop repair, plus all desktop services and printers." },
-  { title: "7 years of expertise", text: "Established in January 2023, our team brings 7 years of hands-on experience repairing laptops and desktops of every brand." },
-  { title: "24/7 online enquiries", text: "Message us on WhatsApp or send the website form any time, day or night. We reply during working hours, Mon–Sat 10:30 AM–8:00 PM." },
+  { title: "20 years of experience", text: "We've been installing and troubleshooting computers since 2006, and opened Quantum Systems in January 2021." },
+  { title: "24/7 online enquiries", text: "Message us on WhatsApp or send the website form any time, day or night. We reply during working hours, Monday to Saturday." },
   { title: "On-site support, pickup & drop", text: "We offer on-site support and laptop pickup and drop, plus help after every repair or purchase. Call or WhatsApp to check whether we cover your area." },
 ];

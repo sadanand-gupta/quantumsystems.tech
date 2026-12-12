@@ -23,14 +23,14 @@ export function generateStaticParams() {
 
 const META: Record<string, { title: string; description: string }> = {
   "ashok-nagar": {
-    title: "Laptop Service Centre in Ashok Nagar",
+    title: "Laptop Service Center in Ashok Nagar, Chennai",
     description:
-      "Best laptop service centre in Ashok Nagar, Chennai: Quantum Systems head office, 53rd Street, 7th Avenue. Expert chip-level technicians, 7 years of expertise.",
+      "Laptop service center and laptop shop in Ashok Nagar, Chennai: 53rd Street, 7th Avenue. Chip-level repair, all brands, used & new laptops. Near KK Nagar.",
   },
   pattabiram: {
-    title: "Laptop Service Centre in Pattabiram",
+    title: "Laptop Service Center in Pattabiram, Chennai",
     description:
-      "Best laptop service centre in Pattabiram: Quantum Systems, 478 CTH Road. Chip-level experts, 7 years of expertise. Serving Avadi, Hindu College & nearby.",
+      "Laptop service center and laptop shop in Pattabiram: 478 CTH Road. Chip-level repair, all brands, used & new laptops. Serving Avadi, Hindu College & nearby.",
   },
 };
 
@@ -51,8 +51,8 @@ export default async function BranchPage({ params }: Props) {
     <>
       <PageHeader
         crumbs={[{ name: "Locations", path: "/locations" }, { name: b.shortName, path: `/locations/${b.slug}` }]}
-        eyebrow={`${business.claim} laptop service centre · ${b.locality}`}
-        title={b.slug === "pattabiram" ? "Expert laptop & computer service centre in Pattabiram" : "Expert laptop & computer service centre in Ashok Nagar, Chennai"}
+        eyebrow={`${business.claim} laptop service center · ${b.locality}`}
+        title={b.slug === "pattabiram" ? "Expert laptop & computer service center in Pattabiram, Chennai" : "Expert laptop & computer service center in Ashok Nagar, Chennai"}
         intro={b.intro}
       >
         <ContactLink kind="directions" href={b.directionsUrl} label={`Directions header ${b.shortName}`} className={cx(btn.base, btn.primary)}>
@@ -94,6 +94,13 @@ export default async function BranchPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="section pt-0">
+        <div className="container-x prose-qs">
+          <h2 className="!mt-0">{b.local.title}</h2>
+          {b.local.paragraphs.map((p) => <p key={p} className="max-w-3xl">{p}</p>)}
+        </div>
+      </section>
+
       <section className="section bg-soft">
         <div className="container-x">
           <SectionHeading eyebrow={`At ${b.shortName}`} title="Services available at this branch" text="Call ahead for specific parts or complex jobs and we'll confirm the next steps." />
@@ -130,7 +137,7 @@ export default async function BranchPage({ params }: Props) {
               {areas.map((a) => (
                 <li key={a.slug}>
                   <Link href={`/service-areas/${a.slug}`} className="card card-hover flex items-center justify-between p-5 font-semibold hover:border-brand-100">
-                    {a.name} <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
+                    Laptop service near {a.name} <ArrowRight className="h-4 w-4 text-brand-700" aria-hidden />
                   </Link>
                 </li>
               ))}

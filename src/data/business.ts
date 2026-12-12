@@ -22,19 +22,22 @@ export const business = {
   },
   /** WhatsApp number without "+" (wa.me format). Old site uses this number for WhatsApp. */
   whatsapp: "919840515740",
-  /** Old site footer: "Monday – Saturday: 10:30 AM to 8:00 PM, Sunday – Closed". verify per branch. */
+  /** Opening hours per shop, confirmed by the owner 12-Dec-2026. Both are closed on Sundays. */
   hours: {
-    summary: "Mon–Sat 10:30 AM – 8:00 PM · Sunday closed",
-    schema: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:30", closes: "20:00" }],
+    ashokNagar: { summary: "Mon–Sat 10:30 AM – 8:00 PM · Sunday closed", opens: "10:30", closes: "20:00" },
+    pattabiram: { summary: "Mon–Sat 10:00 AM – 7:00 PM · Sunday closed", opens: "10:00", closes: "19:00" },
   },
   oldWebsite: "https://www.quantumsystems.tech/",
   /** Ashok Nagar Google Business Profile (shows its reviews). Was a plain Google search link. */
   reviewsUrl: "https://maps.google.com/?cid=8062607197606008123",
   brandsSold: ["HP", "Dell", "Lenovo", "Acer", "ASUS", "Apple"],
-  /** Confirmed by the client 8-Dec-2026. */
-  founded: "2023-01-26",
-  foundedDisplay: "January 2023",
-  expertiseYears: 7,
+  /** Confirmed by the owner 12-Dec-2026 (matches the Google profile). Was January 2023. */
+  founded: "2021-01",
+  foundedDisplay: "January 2021",
+  /** Experience of the owner and team, not years in business: computer installation and troubleshooting
+   *  since 2006 (confirmed by the owner, 12-Dec-2026). Was 7. */
+  expertiseYears: 20,
+  experienceSince: 2006,
   /**
    * Marketing claim requested by the client (8-Dec-2026). Change or remove it here in one place.
    * ASCI expects "No.1 / best" claims to be substantiated; keep it out of structured data.

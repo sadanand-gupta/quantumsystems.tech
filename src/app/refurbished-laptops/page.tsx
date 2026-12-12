@@ -16,9 +16,9 @@ import { BranchesStrip, CtaBand } from "@/components/home/blocks";
 import { Catalog } from "@/components/products/Catalog";
 
 export const metadata = pageMetadata({
-  title: "Second-Hand & Refurbished Laptops, Chennai",
+  title: "Second-Hand Laptop Shop in Chennai",
   description:
-    "Second-hand, refurbished and new laptops in Chennai: HP, Dell, Lenovo, Acer, ASUS and Apple. Business, student and gaming laptops at Pattabiram & Ashok Nagar.",
+    "Laptop shop in Chennai for second-hand, refurbished and new laptops: HP, Dell, Lenovo, Acer, ASUS and Apple. Visit us in Ashok Nagar or Pattabiram.",
   path: "/refurbished-laptops",
   image: "/images/services/refurbished-laptops.webp",
 });
@@ -31,7 +31,7 @@ export default function RefurbishedPage() {
       <PageHeader
         crumbs={[{ name: "Refurbished Laptops", path: "/refurbished-laptops" }]}
         eyebrow="Sales: new & refurbished"
-        title="Second-hand, refurbished & new laptops in Chennai"
+        title="Second-hand, refurbished & new laptop shop in Chennai"
         intro={`Carefully refurbished, cleaned and tested laptops, plus brand-new laptops and desktops from ${business.brandsSold.join(", ")}. Available at our Ashok Nagar and Pattabiram shops.`}
       >
         <ContactLink kind="whatsapp" href={whatsappLink(STOCK_MSG)} label="WhatsApp (refurbished header)" className={cx(btn.base, btn.whatsapp)}>

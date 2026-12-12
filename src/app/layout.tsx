@@ -14,7 +14,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Laptop Service Centre Pattabiram & Ashok Nagar | Quantum Systems",
+    default: "Laptop Service Center in Pattabiram & Ashok Nagar, Chennai",
     template: "%s | Quantum Systems",
   },
   description: business.description,

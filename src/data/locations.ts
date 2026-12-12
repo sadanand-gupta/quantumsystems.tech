@@ -15,11 +15,14 @@ export type Branch = {
   geo?: { lat: number; lng: number };
   phone: { display: string; tel: string };
   hours: string;
+  openingTimes: { opens: string; closes: string };
   mapEmbed: string;
   /** Google Business Profile URL (maps.google.com/?cid=…). Add Pattabiram's once known. */
   gbpUrl?: string;
   directionsUrl: string;
   intro: string;
+  /** Local section on the branch page. Only confirmed facts, and different for every branch. */
+  local: { title: string; paragraphs: string[] };
   nearby: string[];
   directionsNote: string;
   faqs: { q: string; a: string }[];
@@ -38,26 +41,35 @@ export const branches: Branch[] = [
     shortName: "Ashok Nagar",
     role: "Head office",
     published: true,
-    // Agreement: "No. 83/2, 53rd Street, 1st Floor, 7th Avenue". Old sales page says 83/1: verify.
+    // Confirmed 12-Dec-2026 by the owner's visiting card: "#83/2, 53rd Street, 1st Floor, 7th Avenue".
     street: "No. 83/2, 1st Floor, 53rd Street, 7th Avenue",
     locality: "Ashok Nagar",
     city: "Chennai",
     region: "Tamil Nadu",
     postalCode: "600083",
     country: "IN",
-    // From the Google Maps embed on quantumsystems.tech ("Quantum systems" listing).
-    geo: { lat: 13.0337252, lng: 80.2156925 },
+    // Pin of the Ashok Nagar Google Business Profile (client share link, 12-Dec-2026), kgmid /g/11k9h8vl3s.
+    geo: { lat: 13.0338319, lng: 80.2160024 },
     gbpUrl: "https://maps.google.com/?cid=8062607197606008123",
     phone: business.phones.primary,
-    hours: business.hours.summary,
+    hours: business.hours.ashokNagar.summary,
+    openingTimes: business.hours.ashokNagar,
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d326.5687407479964!2d80.21569252575613!3d13.033725191385667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267e67c429569%3A0x6fe4228758d0553b!2sQuantum%20systems!5e1!3m2!1sen!2sin!4v1754226901337!5m2!1sen!2sin",
     directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${q("Quantum Systems, 53rd Street, 7th Avenue, Ashok Nagar, Chennai 600083")}`,
     intro:
       "Our Ashok Nagar head office is on 53rd Street, off 7th Avenue, on the first floor. Bring in a laptop, desktop, MacBook or printer for diagnosis and repair, ask about new and refurbished laptops, or arrange software installation and equipment rentals.",
+    local: {
+      title: "Laptop repair, service and sales in Ashok Nagar",
+      paragraphs: [
+        "Our head office is a walk-in laptop service center and laptop shop in the middle of residential Ashok Nagar. Families, students and small offices can bring in a laptop or desktop for diagnosis, and you'll hear what's wrong and what it costs before any work starts.",
+        "K.K. Nagar is right beside us and West Mambalam is a few minutes away. From Vadapalani, take the Metro Green Line one stop to Ashok Nagar or drive along 100 Feet Road. From T. Nagar, it's a short drive west.",
+        "At this shop we repair motherboards at chip level, replace screens, keyboards and batteries, fix charging and overheating problems, and recover data. If a repair isn't worth the money, you can ask about a second-hand or new laptop on the same visit.",
+      ],
+    },
     nearby: ["K.K. Nagar", "West Mambalam", "Vadapalani", "Kodambakkam", "T. Nagar", "Saidapet"],
     directionsNote:
-      "The shop is on the first floor at No. 83/2, 53rd Street, 7th Avenue, Ashok Nagar. Use the Get Directions button for turn-by-turn navigation, or call us and we will guide you in.",
+      "The shop is on the first floor at No. 83/2, 53rd Street, 7th Avenue, Ashok Nagar, a short distance from Ashok Pillar. Use the Get Directions button for turn-by-turn navigation, or call us and we will guide you in.",
     faqs: [
       {
         q: "Where exactly is the Ashok Nagar shop?",
@@ -68,9 +80,11 @@ export const branches: Branch[] = [
         a: "You can walk in during working hours. Calling or messaging on WhatsApp first lets us tell you whether a technician is free and whether we need anything from you (charger, passwords, purchase details).",
       },
       {
-        q: "Do you also sell laptops at Ashok Nagar?",
-        a: "Yes. We sell new laptops and desktops and refurbished laptops. Stock changes often, so message us with your budget and requirement to check what is available.",
+        q: "Is there a laptop shop in Ashok Nagar that sells new and second-hand laptops?",
+        a: "Yes. Besides repairs, our Ashok Nagar shop sells new laptops and desktops and refurbished laptops. Stock changes often, so message us with your budget and requirement to check what is available.",
       },
+      { q: "Is there a laptop and computer service center in Ashok Nagar?", a: "Yes. Quantum Systems is a multi-brand laptop and computer service center in Ashok Nagar, open Monday to Saturday, 10:30 AM to 8:00 PM. We're independent, so for a repair under Dell, HP, Lenovo or another brand's warranty, contact the brand." },
+      { q: "Is there a laptop service center near Ashok Pillar?", a: "Yes. Our Ashok Nagar head office is a short distance from Ashok Pillar, on 53rd Street, off 7th Avenue. Tap Get Directions on this page for the route." },
       { q: "Is there a chip-level laptop repair shop in Ashok Nagar?", a: "Yes. Our Ashok Nagar head office, No. 83/2, 1st Floor, 53rd Street, 7th Avenue, does chip-level motherboard repair for all major laptop brands, along with screen, keyboard, battery and charging repairs." },
       { q: "Do you repair MacBooks in Ashok Nagar?", a: "Yes, as an independent service (we are not Apple Authorised). We diagnose and repair MacBook Air and MacBook Pro screens, batteries, keyboards and boards, and help with macOS problems." },
     ],
@@ -92,12 +106,21 @@ export const branches: Branch[] = [
     geo: { lat: 13.1194381, lng: 80.0797901 },
     gbpUrl: "https://maps.google.com/?cid=3434525573708135648",
     phone: business.phones.primary,
-    hours: business.hours.summary,
+    hours: business.hours.pattabiram.summary,
+    openingTimes: business.hours.pattabiram,
     mapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d326.5687407479964!2d80.0797901!3d13.1194381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5289e9207fed97%3A0x2fa9e2cff8de3ce0!2sQuantum%20Systems!5e1!3m2!1sen!2sin!4v1796906270730!5m2!1sen!2sin",
     directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${q("Quantum Systems, 478 CTH Road, Pattabiram, Chennai 600072")}`,
     intro:
       "Our Pattabiram branch is at No. 478 on CTH Road (Chennai–Tiruvallur High Road). It serves customers from Pattabiram and nearby areas on the western side of Chennai, such as Hindu College, Nemilichery, Thiruninravur and Avadi, for laptop and desktop repair, upgrades, data recovery and refurbished laptops.",
+    local: {
+      title: "Laptop repair, service and sales in Pattabiram",
+      paragraphs: [
+        "Quantum Systems Pattabiram is a laptop service center and computer repair shop on CTH Road, the road that connects Avadi, Hindu College, Pattabiram, Nemilichery and Thiruninravur. You can get a laptop or desktop looked at close to home instead of carrying it into the city.",
+        "By suburban train, Pattabiram is the stop between Hindu College and Nemilichery. Coming from Avadi, travel west, and from Thiruninravur or Veppampattu, travel east. If you're coming from further away, WhatsApp us the model and the problem first so that one trip is enough.",
+        "Bring us a laptop that won't turn on, won't charge, runs hot or has a broken screen, keyboard or hinge. We also repair desktops, upgrade slow laptops with an SSD or more RAM, install Windows, recover data, and sell second-hand and new laptops.",
+      ],
+    },
     nearby: ["Hindu College", "Nemilichery", "Thiruninravur", "Avadi", "Veppampattu", "Paruthipattu", "Thirumullaivoyal", "Ambattur"],
     directionsNote:
       "The shop is on CTH Road, the main road through Pattabiram, so it is easy to reach from Avadi, Hindu College, Nemilichery and Thiruninravur. Use Get Directions for the exact route or call us for help finding the shop.",
@@ -114,8 +137,8 @@ export const branches: Branch[] = [
         q: "Can Pattabiram handle motherboard (chip-level) repairs?",
         a: "Chip-level repair is one of our core services. Share your laptop model and the problem on WhatsApp or by phone, and we will tell you how to get the laptop inspected and what the next steps are.",
       },
-      { q: "Is there a laptop service centre in Pattabiram?", a: "Yes. Quantum Systems is a laptop and computer service centre at No. 478, CTH Road, Pattabiram, Chennai 600072, open Monday to Saturday, 10:30 AM to 8:00 PM." },
-      { q: "Do you sell second-hand and refurbished laptops in Pattabiram?", a: "Yes. We sell refurbished, second-hand and new laptops at Pattabiram. Stock changes often, so message us your budget and what you need it for, and we'll tell you what's available." },
+      { q: "Is there a laptop service center in Pattabiram?", a: "Yes. Quantum Systems is a laptop and computer service center at No. 478, CTH Road, Pattabiram, Chennai 600072, open Monday to Saturday, 10:00 AM to 7:00 PM." },
+      { q: "Is there a laptop shop in Pattabiram that sells second-hand laptops?", a: "Yes. Our Pattabiram shop sells refurbished, second-hand and new laptops. Stock changes often, so message us your budget and what you need it for, and we'll tell you what's available." },
       { q: "Is Quantum Systems Pattabiram an authorised Dell, HP or Lenovo service center?", a: "No. We're an independent repair shop. We repair Dell, HP, Lenovo, Acer, ASUS and Apple laptops, usually after the warranty has ended. For warranty claims, go to the brand." },
     ],
   },

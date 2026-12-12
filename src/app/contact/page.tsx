@@ -1,5 +1,6 @@
 import { Clock, Mail, Phone } from "lucide-react";
 import { business } from "@/data/business";
+import { publishedBranches } from "@/data/locations";
 import { pageMetadata } from "@/lib/seo";
 import { telLink, whatsappLink } from "@/lib/whatsapp";
 import { PageHeader } from "@/components/ui/primitives";
@@ -46,7 +47,7 @@ export default function ContactPage() {
             </a>
             <div className="card flex items-center gap-4 p-5">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-leaf-50 text-leaf-700"><Clock className="h-5 w-5" aria-hidden /></span>
-              <span><span className="block text-sm text-muted">Working hours</span><span className="font-bold">{business.hours.summary}</span><span className="block text-sm text-muted">WhatsApp &amp; online enquiries 24/7</span></span>
+              <span><span className="block text-sm text-muted">Working hours</span>{publishedBranches.map((b) => <span key={b.slug} className="block"><span className="font-bold">{b.shortName}:</span> {b.hours}</span>)}<span className="block text-sm text-muted">WhatsApp &amp; online enquiries 24/7</span></span>
             </div>
           </div>
           <div className="card p-6 sm:p-8">

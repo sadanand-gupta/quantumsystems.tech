@@ -51,10 +51,10 @@ export function Footer() {
               <Image src="/images/brand/quantum-systems-logo.webp" alt={`${business.name} logo`} width={600} height={180} sizes="134px" className="h-9 w-auto sm:h-10" />
             </Link>
             <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed">
-              Expert laptop &amp; computer service centre in Chennai, established {business.foundedDisplay} with {business.expertiseYears} years of expertise: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
+              Expert laptop &amp; computer service center in Pattabiram &amp; Ashok Nagar, Chennai, established {business.foundedDisplay} with {business.expertiseYears} years of experience: repairs, chip-level motherboard service, refurbished laptops, software and IT rentals.
             </p>
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-white/60">
-              <Clock className="h-4 w-4 text-leaf" aria-hidden /> {business.hours.summary} · Online enquiries 24/7
+              <Clock className="h-4 w-4 text-leaf" aria-hidden /> Open Monday to Saturday · Online enquiries 24/7
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
@@ -83,9 +83,10 @@ export function Footer() {
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-leaf"><MapPin className="h-5 w-5" aria-hidden /></span>
               <div className="min-w-0">
                 <Link href={`/locations/${b.slug}`} className="font-semibold text-white hover:text-brand">
-                  {b.shortName} <span className="text-xs font-medium uppercase tracking-wider text-white/60">· {b.role}</span>
+                  Laptop service center, {b.shortName} <span className="text-xs font-medium uppercase tracking-wider text-white/60">· {b.role}</span>
                 </Link>
                 <address className="mt-1 text-sm not-italic leading-relaxed text-white/60">{fullAddress(b)}</address>
+                <p className="mt-1 text-sm text-white/60">{b.hours}</p>
                 <ContactLink kind="directions" href={b.directionsUrl} label={`Directions ${b.shortName} (footer)`} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-white">
                   <Navigation className="h-3.5 w-3.5" aria-hidden /> Get directions
                 </ContactLink>

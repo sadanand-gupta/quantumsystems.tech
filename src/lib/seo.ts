@@ -47,13 +47,15 @@ export function pageMetadata({
 const orgId = `${SITE_URL}/#organization`;
 const branchId = (b: Branch) => `${SITE_URL}/locations/${b.slug}#business`;
 
-const openingHours = () =>
-  business.hours.schema.map((h) => ({
+/** Both shops open Monday to Saturday; the times differ. */
+const openingHours = (b: Branch) => [
+  {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: h.days,
-    opens: h.opens,
-    closes: h.closes,
-  }));
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: b.openingTimes.opens,
+    closes: b.openingTimes.closes,
+  },
+];
 
 const gbpProfiles = () => publishedBranches.map((b) => b.gbpUrl).filter((u): u is string => !!u);
 
@@ -116,8 +118,8 @@ export function branchLd(b: Branch) {
     ...(b.geo ? { geo: { "@type": "GeoCoordinates", latitude: b.geo.lat, longitude: b.geo.lng } } : {}),
     hasMap: b.gbpUrl ?? b.directionsUrl,
     ...(b.gbpUrl ? { sameAs: [b.gbpUrl] } : {}),
-    knowsAbout: ["Laptop repair", "Desktop repair", "Chip-level motherboard repair", "Laptop service centre"],
-    openingHoursSpecification: openingHours(),
+    knowsAbout: ["Laptop repair", "Desktop repair", "Chip-level motherboard repair", "Laptop service center", "Second-hand laptops"],
+    openingHoursSpecification: openingHours(b),
     areaServed: [b.locality, ...b.nearby].map((n) => ({ "@type": "Place", name: `${n}, Chennai` })),
     makesOffer: [...services.map((s) => s.name), "Refurbished & second-hand laptop sales", "Laptop and IT equipment rental"].map((n) => ({
       "@type": "Offer",

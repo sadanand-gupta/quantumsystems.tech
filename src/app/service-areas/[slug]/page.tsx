@@ -35,10 +35,10 @@ export default async function AreaPage({ params }: Props) {
   const top = services;
   const faqs = [
     ...a.faqs,
-    { q: `Why do ${a.name} customers choose Quantum Systems?`, a: `Expert chip-level technicians and multi-brand laptop specialists with ${business.expertiseYears} years of expertise (established ${business.foundedDisplay}). Every type of laptop repair and all desktop services, with the diagnosis and estimate before any work starts. Online enquiries are open 24/7 on WhatsApp.` },
+    { q: `Why do ${a.name} customers choose Quantum Systems?`, a: `Expert chip-level technicians and multi-brand laptop specialists with ${business.expertiseYears} years of computer repair experience (shop established ${business.foundedDisplay}). Every type of laptop repair and all desktop services, with the diagnosis and estimate before any work starts. Online enquiries are open 24/7 on WhatsApp.` },
     { q: `Where can I get a laptop battery replaced or a charging problem fixed near ${a.name}?`, a: `At our ${branch.shortName} branch, ${branch.street}. Send your laptop model on WhatsApp first and we'll check battery availability.` },
-    { q: `Do you sell second-hand or refurbished laptops near ${a.name}?`, a: `Yes, we sell refurbished, pre-owned and new laptops. Stock changes often, so message us your budget and needs and we'll share what's available at ${branch.shortName}.` },
-    { q: `Is there a Dell, HP or Lenovo laptop service centre near ${a.name}?`, a: `Quantum Systems is an independent repair shop, not a brand-authorised centre. We repair Dell, HP, Lenovo, Acer, ASUS and Apple laptops that are out of warranty. For warranty claims, contact the brand.` },
+    { q: `Is there a laptop shop near ${a.name} that sells second-hand laptops?`, a: `Yes. Our ${branch.shortName} shop sells refurbished, pre-owned and new laptops. Stock changes often, so message us your budget and needs and we'll share what's available at ${branch.shortName}.` },
+    { q: `Is there a Dell, HP or Lenovo laptop service center near ${a.name}?`, a: `Quantum Systems is an independent repair shop, not a brand-authorised center. We repair Dell, HP, Lenovo, Acer, ASUS and Apple laptops that are out of warranty. For warranty claims, contact the brand.` },
   ];
 
   return (
@@ -62,7 +62,7 @@ export default async function AreaPage({ params }: Props) {
           <div>
             <p className="mb-6 flex gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-800">
               <Info className="mt-0.5 h-4.5 w-4.5 shrink-0" aria-hidden />
-              Quantum Systems doesn't have a shop in {a.name}. Customers from {a.name} are served at our {branch.shortName} branch, {branch.street}.
+              Quantum Systems doesn't have a shop in {a.name}. Customers from {a.name} are served at our <Link href={`/locations/${branch.slug}`} className="font-semibold underline underline-offset-2">laptop service center in {branch.shortName}</Link>, {branch.street}.
             </p>
             <div className="prose-qs">
               {a.paragraphs.map((p) => <p key={p}>{p}</p>)}
@@ -97,6 +97,12 @@ export default async function AreaPage({ params }: Props) {
               <li key={br.slug}><Link href={`/brands/${br.slug}`} className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-brand hover:text-brand-700">{br.slug === "macbook-repair" ? "MacBook repair" : `${br.name} laptop repair`}</Link></li>
             ))}
             <li><Link href="/refurbished-laptops" className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-brand hover:text-brand-700">Second-hand &amp; refurbished laptops</Link></li>
+          </ul>
+          <h3 className="mt-12 text-lg">Other areas served from {branch.shortName}</h3>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {serviceAreas.filter((o) => o.branch === a.branch && o.slug !== a.slug).map((o) => (
+              <li key={o.slug}><Link href={`/service-areas/${o.slug}`} className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-brand hover:text-brand-700">Laptop service near {o.name}</Link></li>
+            ))}
           </ul>
         </div>
       </section>

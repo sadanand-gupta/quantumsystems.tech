@@ -39,10 +39,12 @@ Geography to use in content (west-line suburban order): **Avadi → Hindu Colleg
 
 Keep this mapping stable. Two pages must not target the same primary phrase.
 
+**Spelling:** write "service center", not "centre": it is what people here type (see `docs/KEYWORD-RESEARCH-2026-12-12.md`).
+
 | URL | Primary theme | Secondary themes |
 |-----|---------------|------------------|
-| `/` | laptop repair Chennai / laptop service centre near me | computer repair near me, refurbished laptops Chennai |
-| `/locations/pattabiram` | laptop service centre Pattabiram | laptop repair Pattabiram, computer repair Pattabiram, laptop shop CTH Road |
+| `/` | laptop service center in Pattabiram & Ashok Nagar (client's priority: local ranking in the listed areas, 12-Dec-2026) | laptop service center / laptop shop Chennai, near me |
+| `/locations/pattabiram` | laptop service center Pattabiram | laptop repair Pattabiram, computer repair Pattabiram, laptop shop CTH Road |
 | `/locations/ashok-nagar` | laptop repair Ashok Nagar Chennai | laptop service Ashok Nagar, computer repair K.K. Nagar / West Mambalam |
 | `/service-areas/avadi` | laptop repair Avadi | computer repair Avadi, laptop service near Avadi |
 | `/service-areas/hindu-college` | laptop repair near Hindu College | student laptop repair, laptop upgrade Hindu College |
@@ -58,7 +60,7 @@ Keep this mapping stable. Two pages must not target the same primary phrase.
 | `/services/mac-repair` | MacBook repair Chennai | Mac service (independent) |
 | `/services/printer-repair` | printer repair Chennai | printer service |
 | `/services/software-it-support` | software installation / IT support Chennai | Windows installation, NAS setup |
-| `/refurbished-laptops` | refurbished laptops Chennai | second-hand laptops Pattabiram, used laptops near me, used laptop for students, buy new laptop (FAQ + branch block, 11-Dec-2026) |
+| `/refurbished-laptops` | second-hand laptop shop Chennai | refurbished laptops Chennai, second-hand laptops Pattabiram, used laptops near me, used laptop for students, buy new laptop (FAQ + branch block, 11-Dec-2026) |
 | `/rentals` | laptop rental Chennai | laptop on rent, projector rental, desktop / MacBook / server rental (FAQ, Service + OfferCatalog schema, 11-Dec-2026) |
 
 Added for common searches (7-Dec-2026):
@@ -85,7 +87,7 @@ There is no search-volume data in this repo. These are the usual patterns for lo
 |---|---|---|
 | laptop repair / laptop service center / laptop shop **near me** | "laptop service center pattabiram", "laptop repair avadi", "laptop shop near hindu college", "computer repair thiruninravur", "laptop service nemilichery", "laptop repair ashok nagar" | Branch page (Pattabiram / Ashok Nagar) or area page |
 | computer repair / computer shop / desktop repair | "computer shop pattabiram", "computer service avadi" | `/services/desktop-repair` + branch/area pages |
-| **brand** service center ("dell service center", "hp laptop service", "lenovo service centre") | "+ avadi / pattabiram / ashok nagar / near me" | `/brands/<brand>` (states independent) |
+| **brand** service center ("dell service center", "hp laptop service", "lenovo service center") | "+ avadi / pattabiram / ashok nagar / near me" | `/brands/<brand>` (states independent) |
 | laptop **screen / display** replacement, laptop display price | "+ chennai / near me" | `/services/laptop-screen-replacement` |
 | laptop **battery** replacement, laptop **not charging**, charger | "+ near me / chennai" | `/services/laptop-battery-charging-repair` |
 | laptop **keyboard / keypad** replacement, keys not working | | `/services/laptop-keyboard-replacement` |
@@ -102,7 +104,7 @@ There is no search-volume data in this repo. These are the usual patterns for lo
 | laptop / projector **rental** | "laptop rental chennai" | `/rentals` |
 
 How the area signal reaches each cluster (already implemented):
-- Every **area page** links to all services and all brand pages, and has FAQs for the top area searches (battery near X, second-hand laptops near X, "Dell/HP/Lenovo service centre near X").
+- Every **area page** links to all services and all brand pages, and has FAQs for the top area searches (battery near X, second-hand laptops near X, "Dell/HP/Lenovo service center near X").
 - Every **service page** names the branches and links to all area pages.
 - Every **brand page** answers "where near Pattabiram/Avadi" and links to the area pages.
 - **Branch pages** link to every service and brand.
@@ -112,7 +114,7 @@ Do **not** create `/avadi/laptop-battery-replacement` style pages unless that co
 
 Use keywords the way people actually speak. Put the primary theme in the `<title>`, the H1 (or a close variant) and the first paragraph, then write normally. **No keyword stuffing**: don't repeat a town name in every sentence, and don't add hidden text or "near me" lists.
 
-### 3b. "Laptop service centre near me" / "computer repair near me"
+### 3b. "Laptop service center near me" / "computer repair near me"
 
 "Near me" searches are answered mainly by the **Google Maps local pack**, using the searcher's location. Google ignores the words "near me" on a page, so never stuff them into copy. What decides whether Quantum Systems shows up:
 
@@ -124,7 +126,7 @@ Use keywords the way people actually speak. Put the primary theme in the `<title
 | **Reviews**: count, recency, replies, words like "laptop service" in them | GBP | Review QR code at both counters. Ask every customer. Reply to all |
 | **Services list + service areas** on GBP | GBP | Add every service in `services.ts`. Pattabiram service areas: Avadi, Hindu College, Nemilichery, Thiruninravur, Veppampattu, Thirumullaivoyal |
 | **Photos and posts** | GBP | Storefront with signboard, interior, technicians. A post every week |
-| **Website relevance** | this repo | Done: "Laptop service centre" in home/branch/area titles and H1s; ComputerStore + LocalBusiness schema with address, geo, hours, `areaServed`, all services in `makesOffer`, GBP link in `sameAs` (Ashok Nagar CID 8062607197606008123); a "Where is the nearest laptop service centre?" FAQ |
+| **Website relevance** | this repo | Done: "Laptop service center" in home/branch/area titles and H1s; ComputerStore + LocalBusiness schema with address, geo, hours, `areaServed`, all services in `makesOffer`, GBP link in `sameAs` (Ashok Nagar CID 8062607197606008123); a "Where is the nearest laptop service center?" FAQ |
 | **Website ↔ GBP link** | both | Each GBP's website field → its own `/locations/<slug>` page (with UTM). Each branch page links back to its GBP |
 | **Citations** (same NAP) | directories | Justdial, Sulekha, Bing Places, Apple Business Connect, Facebook (section 8) |
 
@@ -155,20 +157,20 @@ Implemented in `src/lib/seo.ts`:
 
 ## 6a. Strong claims we CAN use (true, confirmed 8-Dec-2026)
 Use these in place of "No.1 / authorised / certified":
-- "**Expert** laptop & computer service centre", "**expert chip-level technicians**", "**multi-brand laptop specialists**"
+- "**Expert** laptop & computer service center", "**expert chip-level technicians**", "**multi-brand laptop specialists**"
 - "**24/7 online enquiries**" (WhatsApp and the website form accept messages any time; replies come during working hours). Never "24/7 service" or "24/7 repairs".
 - "All types of laptop and desktop services", "every major brand"
 - "Diagnosis and estimate before any work starts"
 - "**Genuine spare parts**", "**transparent pricing**", "**on-site support and pickup & drop**" (owner's Company Profile, 10-Dec-2026; coverage areas not confirmed)
-- "**Established January 2023**" (26-01-2023) and "**7 years of expertise**" (team experience), confirmed by the client 8-Dec-2026. Never write "7 years in business".
-- "**No.1 / best** laptop service centre": the client's decision (8-Dec-2026). It lives only in `business.claim` plus a few meta descriptions. ASCI expects such claims to be substantiated, so keep it out of JSON-LD, and if challenged, change `business.claim`.
+- "**Established January 2021**" (confirmed 12-Dec-2026; was 2023) and "**20 years of experience**" in computer installation and troubleshooting, since 2006 (confirmed by the owner 12-Dec-2026; it replaces "7 years"). Never write "20 years in business": the shop opened in 2021.
+- "**No.1 / best** laptop service center": the client's decision (8-Dec-2026). It lives only in `business.claim` plus a few meta descriptions. ASCI expects such claims to be substantiated, so keep it out of JSON-LD, and if challenged, change `business.claim`.
 
 ## 6. Content rules: things we must not say
 
 The client hasn't verified these. Don't write them anywhere (page copy, meta, schema, GBP):
 - Prices, "starting from ₹…", fixed turnaround times ("1-hour repair")
 - Warranty periods, "guaranteed", "100% success"
-- "Apple Authorised / Certified", "authorised service centre" for any brand
+- "Apple Authorised / Certified", "authorised service center" for any brand
 - "cheapest" (see 6a for the client-approved "No.1 / best")
 - Numbers of devices repaired, customer counts
 - "Certified technicians", "authorised" (we are neither)

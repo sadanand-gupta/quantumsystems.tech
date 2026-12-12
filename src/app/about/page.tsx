@@ -9,7 +9,7 @@ import { BranchesStrip, CtaBand } from "@/components/home/blocks";
 export const metadata = pageMetadata({
   title: "About Us: Laptop Sales & Service, Chennai",
   description:
-    "Quantum Systems: Chennai laptop and computer sales and service with shops in Ashok Nagar and Pattabiram. Chip-level repair, refurbished laptops and IT rentals.",
+    "Laptop and computer sales and service with 20 years of experience, since 2006. Visit Quantum Systems in Pattabiram and Ashok Nagar, Chennai, opened in 2021.",
   path: "/about",
 });
 
@@ -20,14 +20,14 @@ export default function AboutPage() {
         crumbs={[{ name: "About Us", path: "/about" }]}
         eyebrow="About us"
         title="Laptop sales and service you can rely on"
-        intro="Established in January 2023, with 7 years of expertise: expert chip-level technicians and multi-brand laptop specialists serving homes, students and businesses across Chennai."
+        intro={`Established in ${business.foundedDisplay}, with ${business.expertiseYears} years of computer repair experience: expert chip-level technicians and multi-brand laptop specialists serving homes, students and businesses across Chennai.`}
       />
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="prose-qs">
             <h2 className="!mt-0">Who we are</h2>
             <p>
-              Quantum Systems was established on 26 January 2023, and our team brings 7 years of hands-on expertise in laptop and computer repair. We have a head office in Ashok Nagar and a branch on CTH Road in Pattabiram. We cover four areas: <strong>sales, service, software and rentals</strong>.
+              We've worked in computer installation and troubleshooting since {business.experienceSince}. That's {business.expertiseYears} years of experience. We opened Quantum Systems in {business.foundedDisplay}. We have a head office in Ashok Nagar and a branch on CTH Road in Pattabiram. We cover four areas: <strong>sales, service, software and rentals</strong>.
             </p>
             <h3>Sales</h3>
             <p>
